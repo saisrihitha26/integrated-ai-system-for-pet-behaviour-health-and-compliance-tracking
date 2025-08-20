@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Gallery - AI Pet Care Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-50 via-rose-50 via-orange-50 to-amber-50">
+
+    <!-- Navigation -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-pink-100 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="w-10 h-10 bg-gradient-to-br from-pink-500 to-orange-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-paw text-white text-lg"></i>
+                        </div>
+                    </div>
+                    <div class="ml-4">
+                        <h1 class="text-xl font-bold text-gray-800">Pet Gallery</h1>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="uploadBtn" class="bg-gradient-to-r from-pink-500 to-orange-500 hover:from-pink-600 hover:to-orange-600 text-white px-4 py-2 rounded-lg transition-all duration-200 transform hover:scale-105">
+                        <i class="fas fa-plus mr-2"></i>Upload Photo
+                    </button>
+                    <a href="/dashboard" class="text-gray-600 hover:text-gray-800 transition-colors duration-200">
+                        <i class="fas fa-arrow-left mr-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Server-side uploader (persists to backend) -->
+        {% if pets %}
+        <div class="mb-6 p-4 border border-pink-200 rounded-xl bg-white/70">
+            <form action="/gallery" method="POST" enctype="multipart/form-data" class="flex flex-col md:flex-row gap-3 items-start md:items-center">
+                <input type="file" name="file" accept="image/*" required class="border border-gray-300 rounded-lg px-3 py-2" />
+                <select name="pet_id" required class="border border-gray-300 rounded-lg px-3 py-2">
+                    <option value="" disabled selected>Select pet</option>
+                    {% for pet in pets %}
+                        <option value="{{ pet.id }}">{{ pet.name }} ({{ pet.type }})</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="bg-gradient-to-r from-pink-500 to-orange-500 hover:from-pink-600 hover:to-orange-600 text-white px-4 py-2 rounded-lg transition-all duration-200">
+                    <i class="fas fa-cloud-upload-alt mr-2"></i>Upload to Gallery
+                </button>
+            </form>
+        </div>
+        {% endif %}
+
+        <!-- Filter and Search -->
+        <div class="mb-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search photos..." 
+                        class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent bg-white/80 backdrop-blur-sm"
+                    >
+                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+                <select id="petFilter" class="border border-gray-300 rounded-lg px-3 py-2 bg-white/80 backdrop-blur-sm focus:ring-2 focus:ring-pink-500">
+                    <option value="">All Pets</option>
+                </select>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <button id="gridView" class="p-2 bg-pink-100 text-pink-600 rounded-lg hover:bg-pink-200 transition-colors duration-200">
+                    <i class="fas fa-th-large"></i>
+                </button>
+                <button id="listView" class="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors duration-200">
+                    <i class="fas fa-list"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Analysis Results Gallery -->
+        <div class="mb-10">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">AI Analysis Results</h2>
+            <div id="analysis-gallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Analysis results will be dynamically populated here -->
+            </div>
+        </div>
+
+        <!-- Server-rendered images from backend -->
+        {% if images and images|length > 0 %}
+        <div class="mb-10">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Your Uploaded Photos</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                {% for item in images %}
+                <div class="bg-white rounded-2xl shadow overflow-hidden">
+                    <img src="{{ url_for('static', filename='uploads/' ~ item.image) }}" alt="{{ item.pet_name }}" class="w-full h-48 object-cover" />
+                    <div class="p-3 text-sm text-gray-700">{{ item.pet_name }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Empty State (When no photos) -->
+        <div id="emptyState" class="text-center py-16">
+            <div class="mb-8">
+                <i class="fas fa-images text-6xl text-gray-300 mb-4"></i>
+                <h3 class="text-2xl font-bold text-gray-600 mb-2">No Photos Yet</h3>
+                <p class="text-gray-500 mb-6">Start building your pet's photo gallery by uploading your first photo!</p>
+                <button id="emptyUploadBtn" class="bg-gradient-to-r from-pink-500 to-orange-500 hover:from-pink-600 hover:to-orange-600 text-white px-6 py-3 rounded-lg transition-all duration-200 transform hover:scale-105">
+                    <i class="fas fa-cloud-upload-alt mr-2"></i>Upload First Photo
+                </button>
+            </div>
+        </div>
+
+        <!-- Photo Gallery Grid -->
+        <div id="photoGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 hidden">
+            <!-- Photos will be dynamically added here -->
+        </div>
+
+        <!-- Upload Modal -->
+        <div id="uploadModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-bold text-gray-800">Upload Photo</h3>
+                    <button id="closeModal" class="text-gray-400 hover:text-gray-600 transition-colors duration-200">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <form id="uploadForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Select Photo</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-pink-400 transition-colors duration-200">
+                            <input type="file" id="photoFile" accept="image/*" class="hidden" required>
+                            <div id="dropZone" class="cursor-pointer">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-2"></i>
+                                <p class="text-gray-600">Click to upload or drag and drop</p>
+                                <p class="text-sm text-gray-400">PNG, JPG, GIF up to 10MB</p>
+                            </div>
+                        </div>
+                        <div id="imagePreview" class="hidden mt-4">
+                            <img id="previewImg" src="" alt="Preview" class="w-full h-40 object-cover rounded-lg">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="petName" class="block text-sm font-medium text-gray-700 mb-2">Pet Name</label>
+                            <div class="relative">
+                                <input 
+                                    type="text" 
+                                    id="petName" 
+                                    required 
+                                    class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-pink-500" 
+                                    placeholder="Enter pet name"
+                                    list="existingPets"
+                                >
+                                <datalist id="existingPets">
+                                    <!-- Existing pet names will be populated here -->
+                                </datalist>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="petType" class="block text-sm font-medium text-gray-700 mb-2">Pet Type</label>
+                            <select id="petType" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-pink-500">
+                                <option value="dog">🐕 Dog</option>
+                                <option value="cat">🐱 Cat</option>
+                                <option value="bird">🐦 Bird</option>
+                                <option value="fish">🐠 Fish</option>
+                                <option value="rabbit">🐰 Rabbit</option>
+                                <option value="hamster">🐹 Hamster</option>
+                                <option value="other">🐾 Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="photoTitle" class="block text-sm font-medium text-gray-700 mb-2">Photo Title</label>
+                        <input type="text" id="photoTitle" required class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-pink-500" placeholder="Give your photo a title">
+                    </div>
+
+                    <div>
+                        <label for="photoDescription" class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                        <textarea id="photoDescription" rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-pink-500" placeholder="Tell us about this moment..."></textarea>
+                    </div>
+
+                    <div class="flex gap-4 pt-4">
+                        <button type="button" id="cancelUpload" class="flex-1 border border-gray-300 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-50 transition-colors duration-200">
+                            Cancel
+                        </button>
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-pink-500 to-orange-500 hover:from-pink-600 hover:to-orange-600 text-white py-2 px-4 rounded-lg transition-all duration-200 transform hover:scale-105">
+                            Upload Photo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Full Screen Image Modal -->
+        <div id="imageModal" class="fixed inset-0 bg-black/90 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="relative max-w-4xl max-h-full">
+                <button id="closeImageModal" class="absolute top-4 right-4 text-white/80 hover:text-white transition-colors duration-200 z-10">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                <img id="fullscreenImg" src="" alt="Full size" class="max-w-full max-h-full object-contain rounded-lg">
+                <div class="absolute bottom-4 left-4 right-4 bg-black/50 backdrop-blur-sm text-white p-4 rounded-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 id="fullscreenTitle" class="text-xl font-bold mb-2"></h3>
+                            <p id="fullscreenDescription" class="text-gray-200"></p>
+                            <p id="fullscreenPetInfo" class="text-sm text-gray-300 mt-2"></p>
+                        </div>
+                        <button id="deletePhotoBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors duration-200">
+                            <i class="fas fa-trash mr-2"></i>Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        class PetGallery {
+            constructor() {
+                this.photos = this.loadPhotos();
+                this.currentFilter = 'all';
+                this.currentView = 'grid';
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.updatePetFilter();
+                this.renderPhotos();
+                this.updateEmptyState();
+            }
+
+            bindEvents() {
+                // Upload modal events
+                document.getElementById('uploadBtn').addEventListener('click', () => this.openUploadModal());
+                document.getElementById('emptyUploadBtn').addEventListener('click', () => this.openUploadModal());
+                document.getElementById('closeModal').addEventListener('click', () => this.closeUploadModal());
+                document.getElementById('cancelUpload').addEventListener('click', () => this.closeUploadModal());
+                document.getElementById('uploadForm').addEventListener('submit', (e) => this.handleUpload(e));
+
+                // File upload events
+                document.getElementById('dropZone').addEventListener('click', () => document.getElementById('photoFile').click());
+                document.getElementById('photoFile').addEventListener('change', (e) => this.handleFileSelect(e));
+
+                // Drag and drop events
+                const dropZone = document.getElementById('dropZone');
+                dropZone.addEventListener('dragover', (e) => this.handleDragOver(e));
+                dropZone.addEventListener('dragleave', (e) => this.handleDragLeave(e));
+                dropZone.addEventListener('drop', (e) => this.handleDrop(e));
+
+                // Filter and search events
+                document.getElementById('searchInput').addEventListener('input', () => this.filterPhotos());
+                document.getElementById('petFilter').addEventListener('change', () => this.filterPhotos());
+
+                // View toggle events
+                document.getElementById('gridView').addEventListener('click', () => this.setView('grid'));
+                document.getElementById('listView').addEventListener('click', () => this.setView('list'));
+
+                // Image modal events
+                document.getElementById('closeImageModal').addEventListener('click', () => this.closeImageModal());
+                document.getElementById('imageModal').addEventListener('click', (e) => {
+                    if (e.target.id === 'imageModal') this.closeImageModal();
+                });
+                document.getElementById('deletePhotoBtn').addEventListener('click', () => this.deleteCurrentPhoto());
+
+                // Keyboard events
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        if (!document.getElementById('uploadModal').classList.contains('hidden')) {
+                            this.closeUploadModal();
+                        }
+                        if (!document.getElementById('imageModal').classList.contains('hidden')) {
+                            this.closeImageModal();
+                        }
+                    }
+                });
+            }
+
+            openUploadModal() {
+                document.getElementById('uploadModal').classList.remove('hidden');
+                this.updateExistingPets();
+            }
+
+            closeUploadModal() {
+                document.getElementById('uploadModal').classList.add('hidden');
+                document.getElementById('uploadForm').reset();
+                document.getElementById('imagePreview').classList.add('hidden');
+            }
+
+            handleFileSelect(e) {
+                const file = e.target.files[0];
+                if (file) this.previewFile(file);
+            }
+
+            handleDragOver(e) {
+                e.preventDefault();
+                document.getElementById('dropZone').classList.add('border-pink-400', 'bg-pink-50');
+            }
+
+            handleDragLeave(e) {
+                e.preventDefault();
+                document.getElementById('dropZone').classList.remove('border-pink-400', 'bg-pink-50');
+            }
+
+            handleDrop(e) {
+                e.preventDefault();
+                document.getElementById('dropZone').classList.remove('border-pink-400', 'bg-pink-50');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    document.getElementById('photoFile').files = files;
+                    this.previewFile(files[0]);
+                }
+            }
+
+            previewFile(file) {
+                if (file && file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        document.getElementById('previewImg').src = e.target.result;
+                        document.getElementById('imagePreview').classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            handleUpload(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    file: document.getElementById('photoFile').files[0],
+                    petName: document.getElementById('petName').value.trim(),
+                    petType: document.getElementById('petType').value,
+                    title: document.getElementById('photoTitle').value.trim(),
+                    description: document.getElementById('photoDescription').value.trim()
+                };
+
+                // Validate
+                if (!formData.file) {
+                    this.showNotification('Please select a photo', 'error');
+                    return;
+                }
+
+                // Show loading state
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Uploading...';
+                submitBtn.disabled = true;
+
+                // Simulate upload delay
+                setTimeout(() => {
+                    // Create photo object
+                    const photo = {
+                        id: Date.now(),
+                        petName: formData.petName,
+                        petType: formData.petType,
+                        title: formData.title,
+                        description: formData.description,
+                        dateAdded: new Date().toISOString(),
+                        likes: 0,
+                        src: URL.createObjectURL(formData.file)
+                    };
+
+                    // Add to photos array
+                    this.photos.unshift(photo);
+                    this.savePhotos();
+                    
+                    // Update UI
+                    this.updatePetFilter();
+                    this.renderPhotos();
+                    this.updateEmptyState();
+                    
+                    // Close modal and show success
+                    this.closeUploadModal();
+                    this.showNotification(`Photo uploaded successfully for ${formData.petName}!`, 'success');
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            }
+
+            updateExistingPets() {
+                const existingPets = [...new Set(this.photos.map(photo => photo.petName))];
+                const datalist = document.getElementById('existingPets');
+                datalist.innerHTML = existingPets.map(pet => `<option value="${pet}">`).join('');
+            }
+
+            updatePetFilter() {
+                const petNames = [...new Set(this.photos.map(photo => photo.petName))];
+                const filter = document.getElementById('petFilter');
+                
+                // Keep current selection
+                const currentValue = filter.value;
+                
+                filter.innerHTML = '<option value="">All Pets</option>' + 
+                    petNames.map(pet => `<option value="${pet.toLowerCase()}">${pet}</option>`).join('');
+                
+                // Restore selection if it still exists
+                if (petNames.map(p => p.toLowerCase()).includes(currentValue)) {
+                    filter.value = currentValue;
+                }
+            }
+
+            renderPhotos() {
+                const grid = document.getElementById('photoGrid');
+                
+                if (this.photos.length === 0) {
+                    grid.innerHTML = '';
+                    return;
+                }
+
+                const filteredPhotos = this.getFilteredPhotos();
+                
+                grid.innerHTML = filteredPhotos.map(photo => this.createPhotoCard(photo)).join('');
+                
+                // Bind click events for photos
+                grid.querySelectorAll('.photo-card img').forEach(img => {
+                    img.addEventListener('click', (e) => this.openImageModal(e));
+                });
+
+                // Bind like events
+                grid.querySelectorAll('.like-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => this.toggleLike(e));
+                });
+            }
+
+            createPhotoCard(photo) {
+                const typeEmoji = {
+                    dog: '🐕', cat: '🐱', bird: '🐦', fish: '🐠', 
+                    rabbit: '🐰', hamster: '🐹', other: '🐾'
+                };
+
+                return `
+                    <div class="photo-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2" data-id="${photo.id}">
+                        <div class="relative">
+                            <img src="${photo.src}" alt="${photo.title}" class="w-full h-48 object-cover cursor-pointer">
+                            <div class="absolute top-2 right-2 bg-black/50 text-white px-2 py-1 rounded-lg text-xs">
+                                <i class="fas fa-heart mr-1"></i>${photo.likes}
+                            </div>
+                            <div class="absolute bottom-2 left-2 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg text-xs font-medium flex items-center">
+                                <span class="mr-1">${typeEmoji[photo.petType] || '🐾'}</span>
+                                ${photo.petName}
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-gray-800 mb-2">${photo.title}</h3>
+                            <p class="text-sm text-gray-600 mb-3 line-clamp-2">${photo.description || 'No description'}</p>
+                            <div class="flex items-center justify-between text-xs text-gray-500">
+                                <span><i class="fas fa-calendar mr-1"></i>${new Date(photo.dateAdded).toLocaleDateString()}</span>
+                                <button class="like-btn text-pink-500 hover:text-pink-600 transition-colors duration-200" data-id="${photo.id}">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            getFilteredPhotos() {
+                let filtered = this.photos;
+
+                // Filter by search term
+                const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+                if (searchTerm) {
+                    filtered = filtered.filter(photo => 
+                        photo.title.toLowerCase().includes(searchTerm) ||
+                        photo.description.toLowerCase().includes(searchTerm) ||
+                        photo.petName.toLowerCase().includes(searchTerm)
+                    );
+                }
+
+                // Filter by pet
+                const petFilter = document.getElementById('petFilter').value;
+                if (petFilter) {
+                    filtered = filtered.filter(photo => 
+                        photo.petName.toLowerCase() === petFilter
+                    );
+                }
+
+                return filtered;
+            }
+
+            filterPhotos() {
+                this.renderPhotos();
+            }
+
+            setView(view) {
+                this.currentView = view;
+                const grid = document.getElementById('photoGrid');
+                const gridBtn = document.getElementById('gridView');
+                const listBtn = document.getElementById('listView');
+
+                if (view === 'grid') {
+                    grid.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6';
+                    gridBtn.classList.add('bg-pink-100', 'text-pink-600');
+                    gridBtn.classList.remove('text-gray-500');
+                    listBtn.classList.remove('bg-pink-100', 'text-pink-600');
+                    listBtn.classList.add('text-gray-500');
+                } else {
+                    grid.className = 'grid grid-cols-1 gap-4';
+                    listBtn.classList.add('bg-pink-100', 'text-pink-600');
+                    listBtn.classList.remove('text-gray-500');
+                    gridBtn.classList.remove('bg-pink-100', 'text-pink-600');
+                    gridBtn.classList.add('text-gray-500');
+                }
+            }
+
+            openImageModal(e) {
+                const photoCard = e.target.closest('.photo-card');
+                const photoId = parseInt(photoCard.dataset.id);
+                const photo = this.photos.find(p => p.id === photoId);
+
+                if (photo) {
+                    document.getElementById('fullscreenImg').src = photo.src;
+                    document.getElementById('fullscreenTitle').textContent = photo.title;
+                    document.getElementById('fullscreenDescription').textContent = photo.description || 'No description';
+                    document.getElementById('fullscreenPetInfo').textContent = `${photo.petName} • ${new Date(photo.dateAdded).toLocaleDateString()}`;
+                    document.getElementById('deletePhotoBtn').dataset.photoId = photoId;
+                    document.getElementById('imageModal').classList.remove('hidden');
+                }
+            }
+
+            closeImageModal() {
+                document.getElementById('imageModal').classList.add('hidden');
+            }
+
+            deleteCurrentPhoto() {
+                const photoId = parseInt(document.getElementById('deletePhotoBtn').dataset.photoId);
+                
+                if (confirm('Are you sure you want to delete this photo?')) {
+                    this.photos = this.photos.filter(p => p.id !== photoId);
+                    this.savePhotos();
+                    this.updatePetFilter();
+                    this.renderPhotos();
+                    this.updateEmptyState();
+                    this.closeImageModal();
+                    this.showNotification('Photo deleted successfully', 'success');
+                }
+            }
+
+            toggleLike(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const photoId = parseInt(e.target.closest('.like-btn').dataset.id);
+                const photo = this.photos.find(p => p.id === photoId);
+                
+                if (photo) {
+                    photo.likes = (photo.likes || 0) + 1;
+                    this.savePhotos();
+                    
+                    // Update display
+                    const photoCard = document.querySelector(`[data-id="${photoId}"]`);
+                    const likeCount = photoCard.querySelector('.absolute .fas.fa-heart').nextSibling;
+                    likeCount.textContent = photo.likes;
+                    
+                    // Animate like
+                    const heart = e.target.closest('.like-btn').querySelector('i');
+                    heart.style.transform = 'scale(1.3)';
+                    setTimeout(() => {
+                        heart.style.transform = 'scale(1)';
+                    }, 200);
+                }
+            }
+
+            updateEmptyState() {
+                const emptyState = document.getElementById('emptyState');
+                const photoGrid = document.getElementById('photoGrid');
+                
+                if (this.photos.length === 0) {
+                    emptyState.classList.remove('hidden');
+                    photoGrid.classList.add('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                    photoGrid.classList.remove('hidden');
+                }
+            }
+
+            loadPhotos() {
+                return JSON.parse(localStorage.getItem('petGalleryPhotos') || '[]');
+            }
+
+            savePhotos() {
+                localStorage.setItem('petGalleryPhotos', JSON.stringify(this.photos));
+            }
+
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transition-all duration-300 transform translate-x-full ${
+                    type === 'success' ? 'bg-green-500 text-white' : 
+                    type === 'error' ? 'bg-red-500 text-white' : 'bg-blue-500 text-white'
+                }`;
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas ${
+                            type === 'success' ? 'fa-check-circle' : 
+                            type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'
+                        } mr-2"></i>
+                        ${message}
+                    </div>
+                `;
+
+                document.body.appendChild(notification);
+
+                setTimeout(() => notification.classList.remove('translate-x-full'), 100);
+                setTimeout(() => {
+                    notification.classList.add('translate-x-full');
+                    setTimeout(() => document.body.removeChild(notification), 300);
+                }, 3000);
+            }
+        }
+
+        // Initialize the gallery when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            new PetGallery();
+            loadAnalysisResults();
+        });
+
+        // Load and display analysis results
+        function loadAnalysisResults() {
+            fetch('/api/gallery/analysis')
+                .then(response => response.json())
+                .then(data => {
+                    displayAnalysisResults(data);
+                })
+                .catch(error => {
+                    console.error('Error loading analysis results:', error);
+                });
+        }
+
+        function displayAnalysisResults(data) {
+            const galleryEl = document.getElementById('analysis-gallery');
+            galleryEl.innerHTML = '';
+
+            if (!data || data.length === 0) {
+                galleryEl.innerHTML = `
+                    <div class="col-span-full text-center py-8">
+                        <i class="fas fa-chart-line text-gray-400 text-4xl mb-4"></i>
+                        <p class="text-gray-600">No analysis results yet. Upload images or audio for AI analysis!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            data.forEach(item => {
+                const cardHtml = createAnalysisCard(item);
+                galleryEl.innerHTML += cardHtml;
+            });
+        }
+
+        function createAnalysisCard(item) {
+            const isImage = item.file_type === 'image';
+            const isAudio = item.file_type === 'audio';
+            
+            let score = 0;
+            let scoreClass = 'text-gray-600';
+            let emoji = '📊';
+            
+            if (isImage && item.health_score) {
+                score = item.health_score;
+                scoreClass = score >= 80 ? 'text-green-600' : score >= 60 ? 'text-blue-600' : score >= 40 ? 'text-yellow-600' : 'text-red-600';
+                emoji = score >= 80 ? '🟢' : score >= 60 ? '🔵' : score >= 40 ? '🟡' : '🔴';
+            } else if (isAudio && item.bark_score) {
+                score = item.bark_score;
+                scoreClass = score >= 80 ? 'text-green-600' : score >= 60 ? 'text-blue-600' : score >= 40 ? 'text-yellow-600' : 'text-red-600';
+                emoji = score >= 80 ? '🎉' : score >= 60 ? '😊' : score >= 40 ? '😐' : '😟';
+            }
+
+            const date = new Date(item.upload_date).toLocaleDateString();
+            const analysisType = item.analysis_type === 'health_analysis' ? 'Health Analysis' : 'Bark Analysis';
+            const fileTypeIcon = isImage ? 'fas fa-image' : 'fas fa-volume-up';
+            const fileTypeColor = isImage ? 'text-blue-500' : 'text-purple-500';
+
+            return `
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center">
+                                <i class="${fileTypeIcon} ${fileTypeColor} text-xl mr-3"></i>
+                                <div>
+                                    <h3 class="font-bold text-gray-800">${analysisType}</h3>
+                                    <p class="text-sm text-gray-600">${date}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl">${emoji}</div>
+                                <div class="text-sm font-bold ${scoreClass}">${score}%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p class="text-sm text-gray-700 mb-2"><strong>File:</strong> ${item.filename}</p>
+                            ${item.pet_id ? `<p class="text-sm text-gray-700"><strong>Pet ID:</strong> ${item.pet_id}</p>` : ''}
+                        </div>
+
+                        ${isImage && item.detected_conditions ? `
+                            <div class="mb-4">
+                                <h4 class="font-semibold text-gray-800 mb-2">Detected Conditions:</h4>
+                                <div class="flex flex-wrap gap-1">
+                                    ${item.detected_conditions.slice(0, 3).map(condition => 
+                                        `<span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">${condition}</span>`
+                                    ).join('')}
+                                    ${item.detected_conditions.length > 3 ? 
+                                        `<span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">+${item.detected_conditions.length - 3} more</span>` : ''
+                                    }
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        ${isAudio && item.detected_emotions ? `
+                            <div class="mb-4">
+                                <h4 class="font-semibold text-gray-800 mb-2">Detected Emotions:</h4>
+                                <div class="flex flex-wrap gap-1">
+                                    ${item.detected_emotions.slice(0, 3).map(emotion => 
+                                        `<span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full capitalize">${emotion.replace('_', ' ')}</span>`
+                                    ).join('')}
+                                    ${item.detected_emotions.length > 3 ? 
+                                        `<span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">+${item.detected_emotions.length - 3} more</span>` : ''
+                                    }
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-gray-500">ID: ${item.id.slice(0, 8)}...</span>
+                            <button onclick="viewAnalysisDetails('${item.id}')" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                View Details <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function viewAnalysisDetails(itemId) {
+            // This could open a modal with detailed analysis results
+            alert(`Viewing details for analysis ${itemId}`);
+        }
+    </script>
+
+    <style>
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+
+</body>
+</html>

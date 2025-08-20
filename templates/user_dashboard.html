@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Pet Care Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-orange-50 via-amber-50 to-emerald-50 relative overflow-x-hidden">
+
+    <!-- Animated pet-themed background elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <!-- Pastel pet silhouettes -->
+        <div class="absolute top-16 left-16 text-rose-200 text-6xl opacity-15 transform hover:scale-110 transition-all duration-500" style="animation: petFloat 12s ease-in-out infinite;"><i class="fas fa-cat"></i></div>
+        <div class="absolute bottom-24 right-16 text-amber-200 text-5xl opacity-20 transform hover:scale-110 transition-all duration-500" style="animation: petFloat 15s ease-in-out infinite reverse;"><i class="fas fa-dog"></i></div>
+        <div class="absolute top-1/4 right-20 text-emerald-200 text-4xl opacity-10 transform hover:scale-110 transition-all duration-500" style="animation: petBounce 8s ease-in-out infinite;"><i class="fas fa-fish"></i></div>
+        
+        <!-- Floating paw prints -->
+        <div class="absolute top-10 left-10 text-rose-300 text-4xl opacity-20 transform hover:scale-110 transition-transform duration-300" style="animation: pawRotate 20s linear infinite;"><i class="fas fa-paw"></i></div>
+        <div class="absolute bottom-20 right-20 text-peach-300 text-5xl opacity-15 transform hover:scale-110 transition-transform duration-300" style="animation: pawRotate 25s linear infinite reverse;"><i class="fas fa-paw"></i></div>
+        
+        <!-- Gradient orbs -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-rose-100 via-pink-50 to-transparent rounded-full opacity-25 blur-3xl" style="animation: orbPulse 8s ease-in-out infinite;"></div>
+        <div class="absolute bottom-0 left-0 w-56 h-56 bg-gradient-to-tr from-amber-100 via-orange-50 to-transparent rounded-full opacity-20 blur-2xl" style="animation: orbPulse 6s ease-in-out infinite reverse;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative z-10 bg-white/80 backdrop-blur-md shadow-lg border-b border-purple-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <i class="fas fa-paw text-purple-600 text-2xl"></i>
+                        <span class="text-xl font-bold text-purple-800">AI Pet Care</span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/dashboard" class="text-purple-600 border-b-2 border-purple-600 px-3 py-2 text-sm font-medium">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="/gallery" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-images mr-2"></i>Gallery
+                    </a>
+                    <a href="/reminders" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-bell mr-2"></i>Reminders
+                    </a>
+                    <a href="/vaccinations" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-syringe mr-2"></i>Vaccinations
+                    </a>
+                    
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-user-circle text-lg"></i>
+                            <span>{{ user_email }}</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-1">
+                                <a href="/profile" class="block px-4 py-2 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600">
+                                    <i class="fas fa-user mr-2"></i>Profile
+                                </a>
+                                <a href="/settings" class="block px-4 py-2 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600">
+                                    <i class="fas fa-cog mr-2"></i>Settings
+                                </a>
+                                <hr class="my-1">
+                                <a href="/logout" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:hidden">
+                    <button type="button" class="text-gray-700 hover:text-purple-600" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Left Sidebar (desktop) -->
+    <aside class="fixed top-16 bottom-0 left-0 w-64 bg-white/80 backdrop-blur-md border-r border-purple-100 hidden md:flex flex-col z-20">
+        <div class="p-4 font-bold text-purple-800 flex items-center space-x-2">
+            <i class="fas fa-paw text-purple-600"></i>
+            <span>AI Pet Tracker</span>
+        </div>
+        <nav class="flex-1 overflow-y-auto px-2 space-y-1">
+            <a href="/dashboard" class="flex items-center px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-700"><i class="fas fa-tachometer-alt w-5 mr-2"></i>Dashboard</a>
+            <a href="/gallery" class="flex items-center px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-700"><i class="fas fa-paw w-5 mr-2"></i>Pet Management</a>
+            <a href="/reminders" class="flex items-center px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-700"><i class="fas fa-notes-medical w-5 mr-2"></i>Symptoms Tracker</a>
+            <a href="/water_intake" class="flex items-center px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-700"><i class="fas fa-tint w-5 mr-2"></i>Water Intake</a>
+            <a href="/vaccinations" class="flex items-center px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-700"><i class="fas fa-syringe w-5 mr-2"></i>Vaccination</a>
+            <a href="#ai-health" class="flex items-center px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-700"><i class="fas fa-heartbeat w-5 mr-2"></i>AI Health</a>
+            <a href="#bark-analyzer" class="flex items-center px-3 py-2 rounded-md text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-700"><i class="fas fa-dog w-5 mr-2"></i>Bark Analyzer</a>
+        </nav>
+        <div class="p-2 border-t border-purple-100">
+            <a href="/logout" class="flex items-center px-3 py-2 rounded-md text-sm text-red-600 hover:bg-red-50"><i class="fas fa-sign-out-alt w-5 mr-2"></i>Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="relative z-10 md:ml-64">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- Welcome Section -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-purple-800 mb-2">Welcome back, {{ user_email }}! 🐾</h1>
+                <p class="text-gray-600">Here's what's happening with your pets today</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="mb-6 space-y-2">
+                {% for category, message in messages %}
+                <div class="px-4 py-3 rounded-lg text-sm {% if category == 'success' %}bg-green-50 text-green-700 border border-green-200{% elif category == 'error' %}bg-red-50 text-red-700 border border-red-200{% else %}bg-gray-50 text-gray-700 border border-gray-200{% endif %}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-purple-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Active Pets</p>
+                            <p class="text-2xl font-bold text-purple-800">{{ stats.active_pets }}</p>
+                        </div>
+                        <div class="bg-purple-100 p-3 rounded-full">
+                            <i class="fas fa-heart text-purple-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Health Score</p>
+                            <p class="text-2xl font-bold text-pink-600">{{ stats.health_score }}%</p>
+                        </div>
+                        <div class="bg-pink-100 p-3 rounded-full">
+                            <i class="fas fa-heartbeat text-pink-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-orange-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Reminders</p>
+                            <p class="text-2xl font-bold text-orange-600">{{ stats.reminders }}</p>
+                        </div>
+                        <div class="bg-orange-100 p-3 rounded-full">
+                            <i class="fas fa-bell text-orange-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-green-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">AI Analysis</p>
+                            <p class="text-2xl font-bold text-green-600">{{ stats.ai_analysis }}</p>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <i class="fas fa-brain text-green-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Features Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                
+                <!-- AI Health Analysis -->
+                <div id="ai-health" class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-purple-100">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-xl">
+                            <i class="fas fa-brain text-white text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-bold text-gray-800">AI Health Analysis</h2>
+                            <p class="text-gray-600 text-sm">Upload images or videos for comprehensive health insights</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- File Type Selection -->
+                        <div class="flex gap-2 mb-4">
+                            <button class="file-type-btn active px-4 py-2 rounded-lg text-sm font-medium transition-all" data-type="image">
+                                <i class="fas fa-image mr-2"></i>Images
+                            </button>
+                            <button class="file-type-btn px-4 py-2 rounded-lg text-sm font-medium transition-all" data-type="video">
+                                <i class="fas fa-video mr-2"></i>Videos
+                            </button>
+                        </div>
+                        
+                        <!-- Upload Area -->
+                        <div class="border-2 border-dashed border-purple-300 rounded-xl p-6 text-center hover:border-purple-400 transition-colors cursor-pointer" id="health-upload">
+                            <i class="fas fa-cloud-upload-alt text-purple-400 text-3xl mb-3"></i>
+                            <p class="text-gray-600 mb-2" id="upload-text">Drop images here or click to upload</p>
+                            <p class="text-sm text-gray-500" id="upload-desc">Supports JPG, PNG up to 10MB</p>
+                            <input type="file" class="hidden" accept="image/*" multiple id="health-file-input">
+                        </div>
+                        
+                        <!-- File Preview -->
+                        <div id="file-preview" class="hidden">
+                            <div class="bg-gray-50 rounded-lg p-4">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-file text-purple-500 mr-3"></i>
+                                        <div>
+                                            <p class="font-medium text-gray-800" id="file-name"></p>
+                                            <p class="text-sm text-gray-500" id="file-size"></p>
+                                        </div>
+                                    </div>
+                                    <button class="text-red-500 hover:text-red-700" onclick="removeFile()">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-3 text-xs text-gray-500">
+                          <div id="health-selected" class="flex-1"></div>
+                          <a href="/api/health/report.pdf" class="text-purple-600 hover:text-purple-700 underline">Download Report (PDF)</a>
+                        </div>
+                        
+                        <button id="analyze-health-btn" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white py-3 rounded-xl font-semibold transition-all duration-200">
+                            <i class="fas fa-magic mr-2"></i>Analyze Health
+                        </button>
+                        
+                        <!-- Enhanced Results Display -->
+                        <div id="health-results" class="mt-3 space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- AI Bark Analyzer -->
+                <div id="bark-analyzer" class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-blue-100">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-3 rounded-xl">
+                            <i class="fas fa-microphone text-white text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-bold text-gray-800">AI Bark Analyzer</h2>
+                            <p class="text-gray-600 text-sm">Understand your pet's mood through sounds</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="border-2 border-dashed border-blue-300 rounded-xl p-6 text-center hover:border-blue-400 transition-colors cursor-pointer" id="bark-upload">
+                            <i class="fas fa-file-audio text-blue-400 text-3xl mb-3"></i>
+                            <p class="text-gray-600 mb-2">Upload audio recording</p>
+                            <p class="text-sm text-gray-500">Supports MP3, WAV up to 5MB</p>
+                            <input type="file" class="hidden" accept="audio/*">
+                        </div>
+                        <div class="flex items-center gap-3 text-xs text-gray-500">
+                          <div id="bark-selected" class="flex-1"></div>
+                          <a href="/api/bark/report.pdf" class="text-blue-600 hover:text-blue-700 underline">Download Report (PDF)</a>
+                        </div>
+                        
+                        <button id="analyze-bark-btn" class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white py-3 rounded-xl font-semibold transition-all duration-200">
+                            <i class="fas fa-volume-up mr-2"></i>Analyze Bark
+                        </button>
+                        <div id="bark-results" class="mt-3 text-sm text-gray-700 whitespace-pre-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pet Cards (dynamic) -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800">Your Pets</h2>
+                    <a href="#add-pet" class="text-purple-600 hover:text-purple-700 text-sm"><i class="fas fa-plus mr-1"></i>Add Pet</a>
+                </div>
+                <div id="pets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% if pets and pets|length > 0 %}
+                        {% for pet in pets %}
+                        <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-purple-100">
+                            <div class="flex items-center mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br from-purple-200 to-pink-300 rounded-full flex items-center justify-center">
+                                    <i class="fas {% if pet.type and pet.type|lower == 'dog' %}fa-dog{% elif pet.type and pet.type|lower == 'cat' %}fa-cat{% elif pet.type and pet.type|lower == 'fish' %}fa-fish{% else %}fa-paw{% endif %} text-purple-600 text-2xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-bold text-gray-800">{{ pet.name }}</h3>
+                                    <p class="text-gray-600 text-sm">{{ pet.type or 'Pet' }}{% if pet.breed %} • {{ pet.breed }}{% endif %}{% if pet.age %} • {{ pet.age }}{% endif %}</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3 text-sm text-gray-700">
+                                <div><span class="text-gray-500">Breed:</span> {{ pet.breed or '-' }}</div>
+                                <div><span class="text-gray-500">Age:</span> {{ pet.age or '-' }}</div>
+                                <div><span class="text-gray-500">Weight:</span> {{ pet.weight or '-' }}</div>
+                            </div>
+                            <div class="flex items-center gap-3 mt-5">
+                                <a href="/gallery" class="flex-1 text-center bg-purple-50 hover:bg-purple-100 text-purple-700 py-2 rounded-lg transition-colors text-sm"><i class="fas fa-images mr-2"></i>Gallery</a>
+                                <a href="/edit_pet/{{ pet.id }}" class="flex-1 text-center bg-amber-50 hover:bg-amber-100 text-amber-700 py-2 rounded-lg transition-colors text-sm"><i class="fas fa-edit mr-2"></i>Edit</a>
+                                <form action="/delete_pet/{{ pet.id }}" method="POST" class="flex-1">
+                                    <button type="submit" class="w-full bg-red-50 hover:bg-red-100 text-red-600 py-2 rounded-lg transition-colors text-sm"><i class="fas fa-trash mr-2"></i>Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="col-span-1 md:col-span-2 lg:col-span-3">
+                            <div class="text-center p-10 bg-white/70 rounded-2xl border border-dashed border-purple-200">
+                                <i class="fas fa-paw text-purple-300 text-4xl mb-3"></i>
+                                <p class="text-gray-600">No pets yet. Add your first pet below.</p>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Add Pet -->
+            <div id="add-pet" class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Add a New Pet</h2>
+                <form method="POST" action="/add_pet" class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-purple-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-gray-700 mb-1">Name</label>
+                        <input name="pet_name" type="text" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400" placeholder="e.g., Buddy" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-700 mb-1">Type</label>
+                        <input name="pet_type" type="text" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400" placeholder="Dog, Cat, Fish..." required>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-700 mb-1">Breed</label>
+                        <input name="breed" type="text" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400" placeholder="Optional">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-700 mb-1">Age</label>
+                        <input name="age" type="number" min="0" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400" placeholder="Years">
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-700 mb-1">Weight</label>
+                        <input name="weight" type="text" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400" placeholder="e.g., 12kg">
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" class="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl font-semibold">
+                            <i class="fas fa-plus mr-2"></i>Add Pet
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-gray-100">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Recent Activity</h2>
+                
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+                        <div class="bg-green-100 p-2 rounded-full">
+                            <i class="fas fa-check text-green-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-800 font-medium">Whiskers' vaccination completed</p>
+                            <p class="text-gray-600 text-sm">2 hours ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                        <div class="bg-blue-100 p-2 rounded-full">
+                            <i class="fas fa-brain text-blue-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-800 font-medium">AI health analysis completed for Buddy</p>
+                            <p class="text-gray-600 text-sm">5 hours ago</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center p-4 bg-orange-50 rounded-lg border-l-4 border-orange-400">
+                        <div class="bg-orange-100 p-2 rounded-full">
+                            <i class="fas fa-bell text-orange-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-gray-800 font-medium">Reminder: Buddy's vaccine is due</p>
+                            <p class="text-gray-600 text-sm">1 day ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        document.getElementById('mobile-menu-button')?.addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu?.classList.toggle('hidden');
+        });
+
+        // File upload interactions
+        document.getElementById('health-upload')?.addEventListener('click', function() {
+            this.querySelector('input[type="file"]').click();
+        });
+
+        
+
+        document.getElementById('bark-upload')?.addEventListener('click', function() {
+            this.querySelector('input[type="file"]').click();
+        });
+
+        // Capture file selections
+        document.querySelector('#health-upload input[type="file"]')?.addEventListener('change', function(e) {
+            const names = Array.from(e.target.files || []).map(f => f.name).join(', ');
+            const el = document.getElementById('health-selected');
+            if (el) el.textContent = names ? `Selected: ${names}` : '';
+        });
+
+        document.querySelector('#bark-upload input[type="file"]')?.addEventListener('change', function(e) {
+            const file = (e.target.files || [])[0];
+            const el = document.getElementById('bark-selected');
+            if (el) el.textContent = file ? `Selected: ${file.name}` : '';
+        });
+
+        // File type selection
+        document.querySelectorAll('.file-type-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.file-type-btn').forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const fileType = this.dataset.type;
+                const fileInput = document.getElementById('health-file-input');
+                const uploadText = document.getElementById('upload-text');
+                const uploadDesc = document.getElementById('upload-desc');
+                
+                if (fileType === 'image') {
+                    fileInput.accept = 'image/*';
+                    fileInput.multiple = true;
+                    uploadText.textContent = 'Drop images here or click to upload';
+                    uploadDesc.textContent = 'Supports JPG, PNG, GIF up to 10MB';
+                } else if (fileType === 'video') {
+                    fileInput.accept = 'video/*';
+                    fileInput.multiple = false;
+                    uploadText.textContent = 'Drop video here or click to upload';
+                    uploadDesc.textContent = 'Supports MP4, AVI, MOV up to 50MB';
+                }
+            });
+        });
+        
+        // File upload handling
+        document.getElementById('health-file-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            const preview = document.getElementById('file-preview');
+            const fileName = document.getElementById('file-name');
+            const fileSize = document.getElementById('file-size');
+            
+            if (file) {
+                fileName.textContent = file.name;
+                fileSize.textContent = formatFileSize(file.size);
+                preview.classList.remove('hidden');
+            } else {
+                preview.classList.add('hidden');
+            }
+        });
+        
+        // Remove file function
+        window.removeFile = function() {
+            document.getElementById('health-file-input').value = '';
+            document.getElementById('file-preview').classList.add('hidden');
+        };
+        
+        // File size formatter
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        // Enhanced health analysis with emoji alerts
+        document.getElementById('analyze-health-btn')?.addEventListener('click', async function() {
+            const input = document.getElementById('health-file-input');
+            const resultsEl = document.getElementById('health-results');
+            
+            if (!input || !input.files || input.files.length === 0) {
+                showAlert('Please select a file to analyze.', 'info');
+                return;
+            }
+            
+            const form = new FormData();
+            const fileType = document.querySelector('.file-type-btn.active').dataset.type;
+            
+            if (fileType === 'image') {
+                Array.from(input.files).forEach(f => form.append('images', f));
+            } else {
+                form.append('video', input.files[0]);
+            }
+            
+            // Include pet_id if available
+            const petSelect = document.getElementById('pet-select');
+            const petId = petSelect?.value;
+            if (petId) form.append('pet_id', petId);
+            
+            showAlert('🔍 Analyzing your pet\'s health...', 'info');
+            
+            try {
+                const endpoint = fileType === 'image' ? '/api/analyze_health' : '/api/analyze_health_video';
+                const res = await fetch(endpoint, { method: 'POST', body: form });
+                const data = await res.json();
+                
+                if (!res.ok) {
+                    showAlert(`❌ Analysis failed: ${data.error || 'Unknown error'}`, 'danger');
+                    return;
+                }
+                
+                displayHealthResults(data, fileType);
+                
+            } catch (e) {
+                showAlert('❌ Analysis error occurred. Please try again.', 'danger');
+            }
+        });
+        
+        // Display enhanced health results
+        function displayHealthResults(data, fileType) {
+            const resultsEl = document.getElementById('health-results');
+            resultsEl.innerHTML = '';
+            
+            // Overall Health Score
+            if (data.summary && data.summary.health_score_avg) {
+                const score = data.summary.health_score_avg;
+                const scoreClass = getScoreClass(score);
+                const emoji = getHealthEmoji(score);
+                
+                const scoreHtml = `
+                    <div class="health-alert alert-${scoreClass}">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">${emoji} Overall Health Score</h3>
+                                <div class="health-score score-${scoreClass}">
+                                    ${score}% ${getHealthStatus(score)}
+                                </div>
+                                <div class="health-progress">
+                                    <div class="health-progress-bar progress-${scoreClass}" style="width: ${score}%"></div>
+                                </div>
+                                ${data.summary.analysis_quality ? `<p class="text-sm mt-2">Analysis Quality: ${data.summary.analysis_quality}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                resultsEl.innerHTML += scoreHtml;
+            }
+            
+            // Detailed Health Metrics
+            if (data.summary && data.summary.detailed_metrics) {
+                let metricsHtml = '<div class="health-alert alert-info">';
+                metricsHtml += '<h3 class="font-bold text-lg mb-3">📊 Detailed Health Metrics</h3>';
+                metricsHtml += '<div class="grid grid-cols-2 gap-4">';
+                
+                Object.entries(data.summary.detailed_metrics).forEach(([metric, score]) => {
+                    const metricClass = getScoreClass(score);
+                    const metricEmoji = getMetricEmoji(metric);
+                    const metricName = metric.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                    
+                    metricsHtml += `
+                        <div class="p-3 bg-white rounded-lg border">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium">${metricEmoji} ${metricName}</span>
+                                <span class="text-sm font-bold text-${metricClass === 'excellent' ? 'green' : metricClass === 'good' ? 'blue' : metricClass === 'warning' ? 'yellow' : 'red'}-600">${score}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-${metricClass === 'excellent' ? 'green' : metricClass === 'good' ? 'blue' : metricClass === 'warning' ? 'yellow' : 'red'}-500 h-2 rounded-full" style="width: ${score}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                metricsHtml += '</div></div>';
+                resultsEl.innerHTML += metricsHtml;
+            }
+            
+            // Detected Conditions
+            if (data.summary && data.summary.detected_conditions && data.summary.detected_conditions.length > 0) {
+                let conditionsHtml = '<div class="health-alert alert-warning">';
+                conditionsHtml += '<h3 class="font-bold text-lg mb-3">🔍 Detected Conditions</h3>';
+                conditionsHtml += '<div class="space-y-2">';
+                
+                data.summary.detected_conditions.forEach((condition, index) => {
+                    const confidence = data.summary.confidence_scores[condition] || 0;
+                    const confidenceClass = confidence > 80 ? 'text-green-600' : confidence > 60 ? 'text-yellow-600' : 'text-red-600';
+                    
+                    conditionsHtml += `
+                        <div class="flex items-center justify-between p-2 bg-white rounded border">
+                            <span class="font-medium">${condition}</span>
+                            <span class="text-sm ${confidenceClass}">${confidence}% confidence</span>
+                        </div>
+                    `;
+                });
+                
+                conditionsHtml += '</div></div>';
+                resultsEl.innerHTML += conditionsHtml;
+            }
+            
+            // Health Overview
+            if (data.report && data.report.overview) {
+                let overviewHtml = '<div class="health-alert alert-info">';
+                overviewHtml += '<h3 class="font-bold text-lg mb-3">📋 Pet Information</h3>';
+                
+                const overview = data.report.overview;
+                if (overview.name || overview.species) {
+                    overviewHtml += `<p><strong>Pet:</strong> ${overview.name || ''} ${overview.species ? '('+overview.species+')' : ''}</p>`;
+                }
+                if (overview.breed) {
+                    overviewHtml += `<p><strong>Breed:</strong> ${overview.breed}</p>`;
+                }
+                if (overview.age_years) {
+                    overviewHtml += `<p><strong>Age:</strong> ${overview.age_years} years</p>`;
+                }
+                if (overview.weight) {
+                    overviewHtml += `<p><strong>Weight:</strong> ${overview.weight}</p>`;
+                }
+                
+                overviewHtml += '</div>';
+                resultsEl.innerHTML += overviewHtml;
+            }
+            
+            // Detailed Analysis
+            if (data.report && data.report.detailed_analysis) {
+                let analysisHtml = '<div class="health-alert alert-info">';
+                analysisHtml += '<h3 class="font-bold text-lg mb-3">🔬 Detailed Analysis</h3>';
+                analysisHtml += '<div class="space-y-3">';
+                
+                Object.entries(data.report.detailed_analysis).forEach(([category, analysis]) => {
+                    const categoryName = category.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                    const statusClass = analysis.status === 'Excellent' ? 'text-green-600' : 
+                                      analysis.status === 'Good' ? 'text-blue-600' : 
+                                      analysis.status === 'Fair' ? 'text-yellow-600' : 'text-red-600';
+                    
+                    analysisHtml += `
+                        <div class="p-3 bg-white rounded-lg border">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold">${categoryName}</h4>
+                                <span class="text-sm font-bold ${statusClass}">${analysis.score}% - ${analysis.status}</span>
+                            </div>
+                            <p class="text-sm text-gray-600">${analysis.details}</p>
+                        </div>
+                    `;
+                });
+                
+                analysisHtml += '</div></div>';
+                resultsEl.innerHTML += analysisHtml;
+            }
+            
+            // Recommendations
+            if (data.report && Array.isArray(data.report.recommendations) && data.report.recommendations.length) {
+                let recommendationsHtml = '<div class="health-alert alert-good">';
+                recommendationsHtml += '<h3 class="font-bold text-lg mb-3">💡 Recommendations</h3>';
+                recommendationsHtml += '<ul class="list-disc list-inside space-y-1">';
+                data.report.recommendations.forEach(rec => {
+                    recommendationsHtml += `<li>${rec}</li>`;
+                });
+                recommendationsHtml += '</ul></div>';
+                resultsEl.innerHTML += recommendationsHtml;
+            }
+            
+            // Next Steps
+            if (data.report && Array.isArray(data.report.next_steps) && data.report.next_steps.length) {
+                let nextStepsHtml = '<div class="health-alert alert-info">';
+                nextStepsHtml += '<h3 class="font-bold text-lg mb-3">📅 Next Steps</h3>';
+                nextStepsHtml += '<ul class="list-disc list-inside space-y-1">';
+                data.report.next_steps.forEach(step => {
+                    nextStepsHtml += `<li>${step}</li>`;
+                });
+                nextStepsHtml += '</ul></div>';
+                resultsEl.innerHTML += nextStepsHtml;
+            }
+            
+            // Monitoring Plan
+            if (data.report && data.report.monitoring_plan) {
+                let monitoringHtml = '<div class="health-alert alert-good">';
+                monitoringHtml += '<h3 class="font-bold text-lg mb-3">📋 Monitoring Plan</h3>';
+                
+                const plan = data.report.monitoring_plan;
+                monitoringHtml += `<p><strong>Frequency:</strong> ${plan.frequency}</p>`;
+                
+                if (plan.focus_areas && plan.focus_areas.length > 0) {
+                    monitoringHtml += `<p><strong>Focus Areas:</strong> ${plan.focus_areas.join(', ')}</p>`;
+                }
+                
+                if (plan.follow_up_schedule) {
+                    monitoringHtml += '<p><strong>Follow-up Schedule:</strong></p><ul class="list-disc list-inside ml-4">';
+                    Object.entries(plan.follow_up_schedule).forEach(([type, time]) => {
+                        monitoringHtml += `<li>${type.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}: ${time}</li>`;
+                    });
+                    monitoringHtml += '</ul>';
+                }
+                
+                monitoringHtml += '</div>';
+                resultsEl.innerHTML += monitoringHtml;
+            }
+            
+            // Risks
+            if (data.summary && Array.isArray(data.summary.potential_risks) && data.summary.potential_risks.length) {
+                let risksHtml = '<div class="health-alert alert-warning">';
+                risksHtml += '<h3 class="font-bold text-lg mb-3">⚠️ Potential Risks</h3>';
+                risksHtml += '<ul class="list-disc list-inside space-y-1">';
+                data.summary.potential_risks.forEach(risk => {
+                    risksHtml += `<li>${risk}</li>`;
+                });
+                risksHtml += '</ul></div>';
+                resultsEl.innerHTML += risksHtml;
+            }
+            
+            // Health Trends
+            if (data.summary && data.summary.trend_analysis) {
+                const trend = data.summary.trend_analysis;
+                if (trend.trend !== 'Insufficient data') {
+                    let trendHtml = '<div class="health-alert alert-info">';
+                    trendHtml += '<h3 class="font-bold text-lg mb-3">📈 Health Trends</h3>';
+                    trendHtml += `<p><strong>Trend:</strong> ${trend.trend}</p>`;
+                    if (trend.confidence > 0) {
+                        trendHtml += `<p><strong>Confidence:</strong> ${trend.confidence}%</p>`;
+                    }
+                    trendHtml += '</div>';
+                    resultsEl.innerHTML += trendHtml;
+                }
+            }
+        }
+        
+        function getMetricEmoji(metric) {
+            const emojiMap = {
+                'coat_condition': '🦮',
+                'eye_health': '👁️',
+                'skin_condition': '🩹',
+                'body_condition': '⚖️',
+                'dental_health': '🦷',
+                'hydration_status': '💧',
+                'energy_level': '⚡',
+                'behavior_indicators': '🧠'
+            };
+            return emojiMap[metric] || '🔍';
+        }
+        
+        // Helper functions
+        function getScoreClass(score) {
+            if (score >= 90) return 'excellent';
+            if (score >= 75) return 'good';
+            if (score >= 60) return 'warning';
+            return 'danger';
+        }
+        
+        function getHealthEmoji(score) {
+            if (score >= 90) return '🟢';
+            if (score >= 75) return '🟡';
+            if (score >= 60) return '🟠';
+            return '🔴';
+        }
+        
+        function getHealthStatus(score) {
+            if (score >= 90) return 'Excellent';
+            if (score >= 75) return 'Good';
+            if (score >= 60) return 'Fair';
+            return 'Needs Attention';
+        }
+        
+        function showAlert(message, type) {
+            const resultsEl = document.getElementById('health-results');
+            resultsEl.innerHTML = `<div class="health-alert alert-${type}">${message}</div>`;
+        }
+
+        document.getElementById('analyze-bark-btn')?.addEventListener('click', async function() {
+            const input = document.querySelector('#bark-upload input[type="file"]');
+            const resultsEl = document.getElementById('bark-results');
+            if (!input || !input.files || input.files.length === 0) { if (resultsEl) resultsEl.textContent = 'Please select an audio file.'; return; }
+            const form = new FormData();
+            form.append('audio', input.files[0]);
+            resultsEl.textContent = 'Analyzing...';
+            try {
+                const res = await fetch('/api/analyze_bark', { method: 'POST', body: form });
+                const data = await res.json();
+                if (!res.ok) { resultsEl.textContent = data.error || 'Analysis failed'; return; }
+
+                // Build enriched dashboard summary
+                let html = '';
+                html += '<div class="space-y-3">';
+
+                // Overall score
+                if (typeof data.overall_score === 'number') {
+                    const score = data.overall_score;
+                    const cls = getBarkScoreClass(score);
+                    const emoji = getBarkEmoji(score);
+                    html += `
+                    <div class="p-3 rounded-lg border bg-white">
+                        <div class="flex items-center justify-between">
+                            <div class="font-semibold">${emoji} Communication Score</div>
+                            <div class="text-${cls === 'excellent' ? 'green' : cls === 'good' ? 'blue' : cls === 'warning' ? 'yellow' : 'red'}-600 font-bold">${score}% ${getBarkStatus(score)}</div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                            <div class="bg-${cls === 'excellent' ? 'green' : cls === 'good' ? 'blue' : cls === 'warning' ? 'yellow' : 'red'}-500 h-2 rounded-full" style="width:${score}%"></div>
+                        </div>
+                    </div>`;
+                }
+
+                // Detected emotions with confidence
+                if (Array.isArray(data.detected_emotions) && data.detected_emotions.length) {
+                    html += '<div class="p-3 rounded-lg border bg-white">';
+                    html += '<div class="font-semibold mb-2">🎭 Detected Emotions</div>';
+                    data.detected_emotions.forEach(em => {
+                        const conf = (data.confidence_scores && typeof data.confidence_scores[em] === 'number') ? data.confidence_scores[em] : 0;
+                        const confCls = conf > 80 ? 'text-green-600' : conf > 60 ? 'text-yellow-600' : 'text-red-600';
+                        html += `<div class="flex items-center justify-between text-sm py-1">
+                                    <span><span class="mr-1">${getEmotionEmoji(em)}</span>${em.replace('_',' ')}</span>
+                                    <span class="font-medium ${confCls}">${conf}%</span>
+                                 </div>`;
+                    });
+                    html += '</div>';
+                }
+
+                // Predictions
+                if (Array.isArray(data.predictions) && data.predictions.length) {
+                    html += '<div class="p-3 rounded-lg border bg-indigo-50 border-indigo-200">';
+                    html += '<div class="font-semibold mb-2">🔮 Predictions</div>';
+                    data.predictions.forEach(p => { html += `<div class="text-sm text-indigo-800">• ${p}</div>`; });
+                    html += '</div>';
+                }
+
+                // Recommendations
+                if (Array.isArray(data.recommendations) && data.recommendations.length) {
+                    html += '<div class="p-3 rounded-lg border bg-orange-50 border-orange-200">';
+                    html += '<div class="font-semibold mb-2">💡 Recommendations</div>';
+                    data.recommendations.forEach(r => { html += `<div class="text-sm text-orange-800">• ${r}</div>`; });
+                    html += '</div>';
+                }
+
+                // Risks
+                if (Array.isArray(data.potential_risks) && data.potential_risks.length) {
+                    html += '<div class="p-3 rounded-lg border bg-red-50 border-red-200">';
+                    html += '<div class="font-semibold mb-2">⚠️ Potential Risks</div>';
+                    data.potential_risks.forEach(rk => { html += `<div class="text-sm text-red-800">• ${rk}</div>`; });
+                    html += '</div>';
+                }
+
+                // Trend
+                if (data.trend_analysis && data.trend_analysis.trend && data.trend_analysis.trend !== 'Insufficient data') {
+                    const t = data.trend_analysis;
+                    html += '<div class="p-3 rounded-lg border bg-blue-50 border-blue-200">';
+                    html += '<div class="font-semibold mb-1">📈 Communication Trends</div>';
+                    html += `<div class="text-sm text-blue-800">Trend: ${t.trend}${typeof t.confidence==='number' ? ` • Confidence: ${t.confidence}%` : ''}</div>`;
+                    html += '</div>';
+                }
+
+                html += '</div>';
+                resultsEl.innerHTML = html;
+            } catch (e) { resultsEl.textContent = 'Analysis error.'; }
+        });
+
+        // Bark helpers for dashboard
+        function getBarkScoreClass(score) {
+            if (score >= 80) return 'excellent';
+            if (score >= 60) return 'good';
+            if (score >= 40) return 'warning';
+            return 'danger';
+        }
+
+        function getBarkEmoji(score) {
+            if (score >= 80) return '🎉';
+            if (score >= 60) return '😊';
+            if (score >= 40) return '😐';
+            return '😟';
+        }
+
+        function getBarkStatus(score) {
+            if (score >= 80) return 'Excellent';
+            if (score >= 60) return 'Good';
+            if (score >= 40) return 'Fair';
+            return 'Needs Attention';
+        }
+
+        function getEmotionEmoji(emotion) {
+            const map = { happy:'😊', playful:'🎾', hungry:'🍽️', sad:'😢', anxious:'😰', stressed:'😤', in_pain:'😣', alert:'👁️', aggressive:'😠' };
+            return map[emotion] || '😐';
+        }
+    </script>
+
+    <!-- Custom pet-themed animations -->
+    <style>
+        :root {
+            --peach-300: #fed7aa;
+        }
+        
+        /* File Type Button Styles */
+        .file-type-btn {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+        
+        .file-type-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .file-type-btn:hover:not(.active) {
+            background: rgba(102, 126, 234, 0.2);
+        }
+        
+        /* Alert Styles */
+        .health-alert {
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 4px solid;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .alert-excellent {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-left-color: #28a745;
+            color: #155724;
+        }
+        
+        .alert-good {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            border-left-color: #17a2b8;
+            color: #0c5460;
+        }
+        
+        .alert-warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left-color: #ffc107;
+            color: #856404;
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .alert-info {
+            background: linear-gradient(135deg, #e2e3e5 0%, #d6d8db 100%);
+            border-left-color: #6c757d;
+            color: #383d41;
+        }
+        
+        /* Health Score Display */
+        .health-score {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 8px 0;
+        }
+        
+        .score-excellent { background: #d4edda; color: #155724; }
+        .score-good { background: #d1ecf1; color: #0c5460; }
+        .score-warning { background: #fff3cd; color: #856404; }
+        .score-danger { background: #f8d7da; color: #721c24; }
+        
+        /* Progress Bar */
+        .health-progress {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        
+        .health-progress-bar {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .progress-excellent { background: linear-gradient(90deg, #28a745, #20c997); }
+        .progress-good { background: linear-gradient(90deg, #17a2b8, #6f42c1); }
+        .progress-warning { background: linear-gradient(90deg, #ffc107, #fd7e14); }
+        .progress-danger { background: linear-gradient(90deg, #dc3545, #e83e8c); }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes petFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            33% { transform: translateY(-15px) rotate(1deg); }
+            66% { transform: translateY(-5px) rotate(-1deg); }
+        }
+        
+        @keyframes petBounce {
+            0%, 100% { transform: translateX(0px) translateY(0px) scale(1); }
+            25% { transform: translateX(-5px) translateY(-4px) scale(1.05); }
+            50% { transform: translateX(3px) translateY(-8px) scale(0.98); }
+            75% { transform: translateX(-3px) translateY(-2px) scale(1.02); }
+        }
+        
+        @keyframes pawRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); opacity: 0.25; }
+            50% { transform: scale(1.1); opacity: 0.15; }
+        }
+    </style>
+</body>
+</html>

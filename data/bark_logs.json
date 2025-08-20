@@ -1,0 +1,1285 @@
+[
+  {
+    "user": "22r11a05n6@gcet.edu.in",
+    "result": {
+      "filename": "065322_golden_retrievermp3-84968.mp3",
+      "size_kb": 97.5,
+      "overall_score": 75.0,
+      "detailed_metrics": {
+        "intensity": 85,
+        "frequency": 90,
+        "duration": 80,
+        "pitch": 75,
+        "clarity": 85,
+        "emotional_stability": 55,
+        "communication_effectiveness": 70,
+        "behavioral_indicators": 60
+      },
+      "detected_emotions": [
+        "alert",
+        "anxious",
+        "stressed"
+      ],
+      "confidence_scores": {
+        "alert": 85,
+        "anxious": 70,
+        "stressed": 65
+      },
+      "behavioral_insights": [
+        "High alertness detected",
+        "Possible environmental stress"
+      ],
+      "primary_emotion": "alert",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 80,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderate pitch vocalization - normal pitch range"
+          },
+          "clarity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "Clear vocalization - good communication clarity"
+          },
+          "emotional_stability": {
+            "score": 55,
+            "status": "Fair",
+            "details": "Low emotional stability - variable communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 70,
+            "status": "Good",
+            "details": "Effective communication - good message delivery"
+          },
+          "behavioral_indicators": {
+            "score": 60,
+            "status": "Good",
+            "details": "Good behavioral indicators - normal communication patterns"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques"
+      ],
+      "potential_risks": [],
+      "trend_analysis": {
+        "trend": "Insufficient data",
+        "confidence": 0.0
+      }
+    },
+    "created_at": "2025-08-15T15:22:53.100492"
+  },
+  {
+    "user": "22r11a05n6@gcet.edu.in",
+    "result": {
+      "filename": "065322_golden_retrievermp3-84968.mp3",
+      "size_kb": 97.5,
+      "overall_score": 75.0,
+      "detailed_metrics": {
+        "intensity": 85,
+        "frequency": 90,
+        "duration": 80,
+        "pitch": 75,
+        "clarity": 85,
+        "emotional_stability": 55,
+        "communication_effectiveness": 70,
+        "behavioral_indicators": 60
+      },
+      "detected_emotions": [
+        "alert",
+        "anxious",
+        "stressed"
+      ],
+      "confidence_scores": {
+        "alert": 85,
+        "anxious": 70,
+        "stressed": 65
+      },
+      "behavioral_insights": [
+        "High alertness detected",
+        "Possible environmental stress"
+      ],
+      "primary_emotion": "alert",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 80,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderate pitch vocalization - normal pitch range"
+          },
+          "clarity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "Clear vocalization - good communication clarity"
+          },
+          "emotional_stability": {
+            "score": 55,
+            "status": "Fair",
+            "details": "Low emotional stability - variable communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 70,
+            "status": "Good",
+            "details": "Effective communication - good message delivery"
+          },
+          "behavioral_indicators": {
+            "score": 60,
+            "status": "Good",
+            "details": "Good behavioral indicators - normal communication patterns"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques"
+      ],
+      "potential_risks": [],
+      "predictions": [
+        "\u26c5 Outlook: Generally positive with minor fluctuations",
+        "\ud83d\udd14 Environment: External stimulus detected (door/noise/visitor)",
+        "\ud83e\uddd8 Recommendation: Apply calming routine and reduce stimuli",
+        "\ud83d\udd52 Urgency: Medium \u2013 monitor and adjust routine this week"
+      ],
+      "trend_analysis": {
+        "trend": "Insufficient data",
+        "confidence": 0.0
+      }
+    },
+    "created_at": "2025-08-15T15:26:16.619731"
+  },
+  {
+    "user": "22r11a05n6@gcet.edu.in",
+    "result": {
+      "filename": "065322_golden_retrievermp3-84968.mp3",
+      "size_kb": 97.5,
+      "overall_score": 75.0,
+      "detailed_metrics": {
+        "intensity": 85,
+        "frequency": 90,
+        "duration": 80,
+        "pitch": 75,
+        "clarity": 85,
+        "emotional_stability": 55,
+        "communication_effectiveness": 70,
+        "behavioral_indicators": 60
+      },
+      "detected_emotions": [
+        "alert",
+        "anxious",
+        "stressed"
+      ],
+      "confidence_scores": {
+        "alert": 85,
+        "anxious": 70,
+        "stressed": 65
+      },
+      "behavioral_insights": [
+        "High alertness detected",
+        "Possible environmental stress"
+      ],
+      "primary_emotion": "alert",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 80,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderate pitch vocalization - normal pitch range"
+          },
+          "clarity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "Clear vocalization - good communication clarity"
+          },
+          "emotional_stability": {
+            "score": 55,
+            "status": "Fair",
+            "details": "Low emotional stability - variable communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 70,
+            "status": "Good",
+            "details": "Effective communication - good message delivery"
+          },
+          "behavioral_indicators": {
+            "score": 60,
+            "status": "Good",
+            "details": "Good behavioral indicators - normal communication patterns"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques"
+      ],
+      "potential_risks": [],
+      "predictions": [
+        "\u26c5 Outlook: Generally positive with minor fluctuations",
+        "\ud83d\udd14 Environment: External stimulus detected (door/noise/visitor)",
+        "\ud83e\uddd8 Recommendation: Apply calming routine and reduce stimuli",
+        "\u2796 Communication trend: Stable (confidence 70%)",
+        "\ud83d\udd52 Urgency: Medium \u2013 monitor and adjust routine this week"
+      ],
+      "trend_analysis": {
+        "trend": "Stable",
+        "confidence": 70
+      }
+    },
+    "created_at": "2025-08-15T15:26:17.527537"
+  },
+  {
+    "user": "22r11a05n6@gcet.edu.in",
+    "result": {
+      "filename": "065322_golden_retrievermp3-84968.mp3",
+      "size_kb": 97.5,
+      "overall_score": 75.0,
+      "detailed_metrics": {
+        "intensity": 85,
+        "frequency": 90,
+        "duration": 80,
+        "pitch": 75,
+        "clarity": 85,
+        "emotional_stability": 55,
+        "communication_effectiveness": 70,
+        "behavioral_indicators": 60
+      },
+      "detected_emotions": [
+        "alert",
+        "anxious",
+        "stressed"
+      ],
+      "confidence_scores": {
+        "alert": 85,
+        "anxious": 70,
+        "stressed": 65
+      },
+      "behavioral_insights": [
+        "High alertness detected",
+        "Possible environmental stress"
+      ],
+      "primary_emotion": "alert",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 80,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderate pitch vocalization - normal pitch range"
+          },
+          "clarity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "Clear vocalization - good communication clarity"
+          },
+          "emotional_stability": {
+            "score": 55,
+            "status": "Fair",
+            "details": "Low emotional stability - variable communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 70,
+            "status": "Good",
+            "details": "Effective communication - good message delivery"
+          },
+          "behavioral_indicators": {
+            "score": 60,
+            "status": "Good",
+            "details": "Good behavioral indicators - normal communication patterns"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques"
+      ],
+      "potential_risks": [],
+      "predictions": [
+        "\u26c5 Outlook: Generally positive with minor fluctuations",
+        "\ud83d\udd14 Environment: External stimulus detected (door/noise/visitor)",
+        "\ud83e\uddd8 Recommendation: Apply calming routine and reduce stimuli",
+        "\u2796 Communication trend: Stable (confidence 70%)",
+        "\ud83d\udd52 Urgency: Medium \u2013 monitor and adjust routine this week"
+      ],
+      "trend_analysis": {
+        "trend": "Stable",
+        "confidence": 70
+      }
+    },
+    "created_at": "2025-08-15T15:26:25.388616"
+  },
+  {
+    "user": "22r11a05n6@gcet.edu.in",
+    "result": {
+      "filename": "065322_golden_retrievermp3-84968.mp3",
+      "size_kb": 97.5,
+      "overall_score": 75.0,
+      "detailed_metrics": {
+        "intensity": 85,
+        "frequency": 90,
+        "duration": 80,
+        "pitch": 75,
+        "clarity": 85,
+        "emotional_stability": 55,
+        "communication_effectiveness": 70,
+        "behavioral_indicators": 60
+      },
+      "detected_emotions": [
+        "alert",
+        "anxious",
+        "stressed"
+      ],
+      "confidence_scores": {
+        "alert": 85,
+        "anxious": 70,
+        "stressed": 65
+      },
+      "behavioral_insights": [
+        "High alertness detected",
+        "Possible environmental stress"
+      ],
+      "primary_emotion": "alert",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 80,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderate pitch vocalization - normal pitch range"
+          },
+          "clarity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "Clear vocalization - good communication clarity"
+          },
+          "emotional_stability": {
+            "score": 55,
+            "status": "Fair",
+            "details": "Low emotional stability - variable communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 70,
+            "status": "Good",
+            "details": "Effective communication - good message delivery"
+          },
+          "behavioral_indicators": {
+            "score": 60,
+            "status": "Good",
+            "details": "Good behavioral indicators - normal communication patterns"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques"
+      ],
+      "potential_risks": [],
+      "predictions": [
+        "\u26c5 Outlook: Generally positive with minor fluctuations",
+        "\ud83d\udd14 Environment: External stimulus detected (door/noise/visitor)",
+        "\ud83e\uddd8 Recommendation: Apply calming routine and reduce stimuli",
+        "\u2796 Communication trend: Stable (confidence 70%)",
+        "\ud83d\udd52 Urgency: Medium \u2013 monitor and adjust routine this week"
+      ],
+      "trend_analysis": {
+        "trend": "Stable",
+        "confidence": 70
+      }
+    },
+    "created_at": "2025-08-15T15:27:42.750725"
+  },
+  {
+    "user": "22r11a05n6@gcet.edu.in",
+    "result": {
+      "filename": "dog-eating-bread-76718.mp3",
+      "size_kb": 385.8,
+      "overall_score": 70.6,
+      "detailed_metrics": {
+        "intensity": 95,
+        "frequency": 95,
+        "duration": 90,
+        "pitch": 90,
+        "clarity": 75,
+        "emotional_stability": 30,
+        "communication_effectiveness": 50,
+        "behavioral_indicators": 40
+      },
+      "detected_emotions": [
+        "stressed",
+        "in_pain",
+        "aggressive"
+      ],
+      "confidence_scores": {
+        "stressed": 90,
+        "in_pain": 75,
+        "aggressive": 80
+      },
+      "behavioral_insights": [
+        "High stress indicators",
+        "Immediate attention recommended"
+      ],
+      "primary_emotion": "stressed",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 95,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 95,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High pitch vocalization - may indicate excitement or distress"
+          },
+          "clarity": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderately clear vocalization - acceptable communication clarity"
+          },
+          "emotional_stability": {
+            "score": 30,
+            "status": "Poor",
+            "details": "Very low emotional stability - erratic communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 50,
+            "status": "Fair",
+            "details": "Moderate communication effectiveness - some clarity issues"
+          },
+          "behavioral_indicators": {
+            "score": 40,
+            "status": "Fair",
+            "details": "Concerning behavioral indicators - communication pattern changes"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Work on communication training",
+        "Establish clear communication cues",
+        "Address behavioral concerns with professional",
+        "Implement positive reinforcement training",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques",
+        "Schedule veterinary checkup immediately",
+        "Monitor for signs of pain or discomfort"
+      ],
+      "potential_risks": [
+        "\u26a0\ufe0f High emotional instability - may indicate underlying issues",
+        "\ud83e\ude7a Pain indicators detected - veterinary attention needed",
+        "\ud83d\udea7 Aggressive behavior indicators - safety assessment needed"
+      ],
+      "predictions": [
+        "\u26c5 Outlook: Generally positive with minor fluctuations",
+        "\ud83e\uddd8 Recommendation: Apply calming routine and reduce stimuli",
+        "\ud83c\udfe5 Priority: Possible discomfort; consider vet consultation",
+        "\u2796 Communication trend: Stable (confidence 70%)",
+        "\u23f1\ufe0f Urgency: High \u2013 take action within 24 hours"
+      ],
+      "trend_analysis": {
+        "trend": "Stable",
+        "confidence": 70
+      }
+    },
+    "created_at": "2025-08-15T15:56:03.634086"
+  },
+  {
+    "user": "22r11a05n6@gcet.edu.in",
+    "result": {
+      "filename": "065322_golden_retrievermp3-84968.mp3",
+      "size_kb": 97.5,
+      "overall_score": 75.0,
+      "detailed_metrics": {
+        "intensity": 85,
+        "frequency": 90,
+        "duration": 80,
+        "pitch": 75,
+        "clarity": 85,
+        "emotional_stability": 55,
+        "communication_effectiveness": 70,
+        "behavioral_indicators": 60
+      },
+      "detected_emotions": [
+        "alert",
+        "anxious",
+        "stressed"
+      ],
+      "confidence_scores": {
+        "alert": 85,
+        "anxious": 70,
+        "stressed": 65
+      },
+      "behavioral_insights": [
+        "High alertness detected",
+        "Possible environmental stress"
+      ],
+      "primary_emotion": "alert",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 80,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderate pitch vocalization - normal pitch range"
+          },
+          "clarity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "Clear vocalization - good communication clarity"
+          },
+          "emotional_stability": {
+            "score": 55,
+            "status": "Fair",
+            "details": "Low emotional stability - variable communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 70,
+            "status": "Good",
+            "details": "Effective communication - good message delivery"
+          },
+          "behavioral_indicators": {
+            "score": 60,
+            "status": "Good",
+            "details": "Good behavioral indicators - normal communication patterns"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques"
+      ],
+      "potential_risks": [],
+      "predictions": [
+        "\u26c5 Outlook: Generally positive with minor fluctuations",
+        "\ud83d\udd14 Environment: External stimulus detected (door/noise/visitor)",
+        "\ud83e\uddd8 Recommendation: Apply calming routine and reduce stimuli",
+        "\u2796 Communication trend: Stable (confidence 70%)",
+        "\ud83d\udd52 Urgency: Medium \u2013 monitor and adjust routine this week"
+      ],
+      "trend_analysis": {
+        "trend": "Stable",
+        "confidence": 70
+      }
+    },
+    "created_at": "2025-08-15T15:59:54.288415"
+  },
+  {
+    "user": "22r11a05n6@gcet.edu.in",
+    "result": {
+      "filename": "dog-eating-bread-76718.mp3",
+      "size_kb": 385.8,
+      "overall_score": 70.6,
+      "detailed_metrics": {
+        "intensity": 95,
+        "frequency": 95,
+        "duration": 90,
+        "pitch": 90,
+        "clarity": 75,
+        "emotional_stability": 30,
+        "communication_effectiveness": 50,
+        "behavioral_indicators": 40
+      },
+      "detected_emotions": [
+        "stressed",
+        "in_pain",
+        "aggressive"
+      ],
+      "confidence_scores": {
+        "stressed": 90,
+        "in_pain": 75,
+        "aggressive": 80
+      },
+      "behavioral_insights": [
+        "High stress indicators",
+        "Immediate attention recommended"
+      ],
+      "primary_emotion": "stressed",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 95,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 95,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High pitch vocalization - may indicate excitement or distress"
+          },
+          "clarity": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderately clear vocalization - acceptable communication clarity"
+          },
+          "emotional_stability": {
+            "score": 30,
+            "status": "Poor",
+            "details": "Very low emotional stability - erratic communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 50,
+            "status": "Fair",
+            "details": "Moderate communication effectiveness - some clarity issues"
+          },
+          "behavioral_indicators": {
+            "score": 40,
+            "status": "Fair",
+            "details": "Concerning behavioral indicators - communication pattern changes"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Work on communication training",
+        "Establish clear communication cues",
+        "Address behavioral concerns with professional",
+        "Implement positive reinforcement training",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques",
+        "Schedule veterinary checkup immediately",
+        "Monitor for signs of pain or discomfort"
+      ],
+      "potential_risks": [
+        "\u26a0\ufe0f High emotional instability - may indicate underlying issues",
+        "\ud83e\ude7a Pain indicators detected - veterinary attention needed",
+        "\ud83d\udea7 Aggressive behavior indicators - safety assessment needed"
+      ],
+      "predictions": [
+        "\u26c5 Outlook: Generally positive with minor fluctuations",
+        "\ud83e\uddd8 Recommendation: Apply calming routine and reduce stimuli",
+        "\ud83c\udfe5 Priority: Possible discomfort; consider vet consultation",
+        "\u2796 Communication trend: Stable (confidence 70%)",
+        "\u23f1\ufe0f Urgency: High \u2013 take action within 24 hours"
+      ],
+      "trend_analysis": {
+        "trend": "Stable",
+        "confidence": 70
+      }
+    },
+    "created_at": "2025-08-15T16:01:58.498636"
+  },
+  {
+    "user": "22r11a05n6@gcet.edu.in",
+    "result": {
+      "filename": "065322_golden_retrievermp3-84968.mp3",
+      "size_kb": 97.5,
+      "overall_score": 75.0,
+      "detailed_metrics": {
+        "intensity": 85,
+        "frequency": 90,
+        "duration": 80,
+        "pitch": 75,
+        "clarity": 85,
+        "emotional_stability": 55,
+        "communication_effectiveness": 70,
+        "behavioral_indicators": 60
+      },
+      "detected_emotions": [
+        "alert",
+        "anxious",
+        "stressed"
+      ],
+      "confidence_scores": {
+        "alert": 85,
+        "anxious": 70,
+        "stressed": 65
+      },
+      "behavioral_insights": [
+        "High alertness detected",
+        "Possible environmental stress"
+      ],
+      "primary_emotion": "alert",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 80,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderate pitch vocalization - normal pitch range"
+          },
+          "clarity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "Clear vocalization - good communication clarity"
+          },
+          "emotional_stability": {
+            "score": 55,
+            "status": "Fair",
+            "details": "Low emotional stability - variable communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 70,
+            "status": "Good",
+            "details": "Effective communication - good message delivery"
+          },
+          "behavioral_indicators": {
+            "score": 60,
+            "status": "Good",
+            "details": "Good behavioral indicators - normal communication patterns"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques"
+      ],
+      "potential_risks": [],
+      "predictions": [
+        "\u26c5 Outlook: Generally positive with minor fluctuations",
+        "\ud83d\udd14 Environment: External stimulus detected (door/noise/visitor)",
+        "\ud83e\uddd8 Recommendation: Apply calming routine and reduce stimuli",
+        "\u2796 Communication trend: Stable (confidence 70%)",
+        "\ud83d\udd52 Urgency: Medium \u2013 monitor and adjust routine this week"
+      ],
+      "trend_analysis": {
+        "trend": "Stable",
+        "confidence": 70
+      }
+    },
+    "created_at": "2025-08-15T16:02:08.667317"
+  },
+  {
+    "user": "22r11a05n6@gcet.edu.in",
+    "result": {
+      "filename": "065322_golden_retrievermp3-84968.mp3",
+      "size_kb": 97.5,
+      "overall_score": 75.0,
+      "detailed_metrics": {
+        "intensity": 85,
+        "frequency": 90,
+        "duration": 80,
+        "pitch": 75,
+        "clarity": 85,
+        "emotional_stability": 55,
+        "communication_effectiveness": 70,
+        "behavioral_indicators": 60
+      },
+      "detected_emotions": [
+        "alert",
+        "anxious",
+        "stressed"
+      ],
+      "confidence_scores": {
+        "alert": 85,
+        "anxious": 70,
+        "stressed": 65
+      },
+      "behavioral_insights": [
+        "High alertness detected",
+        "Possible environmental stress"
+      ],
+      "primary_emotion": "alert",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 80,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderate pitch vocalization - normal pitch range"
+          },
+          "clarity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "Clear vocalization - good communication clarity"
+          },
+          "emotional_stability": {
+            "score": 55,
+            "status": "Fair",
+            "details": "Low emotional stability - variable communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 70,
+            "status": "Good",
+            "details": "Effective communication - good message delivery"
+          },
+          "behavioral_indicators": {
+            "score": 60,
+            "status": "Good",
+            "details": "Good behavioral indicators - normal communication patterns"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques"
+      ],
+      "potential_risks": [],
+      "predictions": [
+        "\u26c5 Outlook: Generally positive with minor fluctuations",
+        "\ud83d\udd14 Environment: External stimulus detected (door/noise/visitor)",
+        "\ud83e\uddd8 Recommendation: Apply calming routine and reduce stimuli",
+        "\u2796 Communication trend: Stable (confidence 70%)",
+        "\ud83d\udd52 Urgency: Medium \u2013 monitor and adjust routine this week"
+      ],
+      "trend_analysis": {
+        "trend": "Stable",
+        "confidence": 70
+      }
+    },
+    "created_at": "2025-08-17T18:21:11.101976"
+  },
+  {
+    "user": "swethashinde0803@gmail.com",
+    "result": {
+      "filename": "071078_husky-dog-barking-and-quottalkingquot-38761.mp3",
+      "size_kb": 80.6,
+      "overall_score": 75.0,
+      "detailed_metrics": {
+        "intensity": 85,
+        "frequency": 90,
+        "duration": 80,
+        "pitch": 75,
+        "clarity": 85,
+        "emotional_stability": 55,
+        "communication_effectiveness": 70,
+        "behavioral_indicators": 60
+      },
+      "detected_emotions": [
+        "alert",
+        "anxious",
+        "stressed"
+      ],
+      "confidence_scores": {
+        "alert": 85,
+        "anxious": 70,
+        "stressed": 65
+      },
+      "behavioral_insights": [
+        "High alertness detected",
+        "Possible environmental stress"
+      ],
+      "primary_emotion": "alert",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 80,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderate pitch vocalization - normal pitch range"
+          },
+          "clarity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "Clear vocalization - good communication clarity"
+          },
+          "emotional_stability": {
+            "score": 55,
+            "status": "Fair",
+            "details": "Low emotional stability - variable communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 70,
+            "status": "Good",
+            "details": "Effective communication - good message delivery"
+          },
+          "behavioral_indicators": {
+            "score": 60,
+            "status": "Good",
+            "details": "Good behavioral indicators - normal communication patterns"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques"
+      ],
+      "potential_risks": [],
+      "predictions": [
+        "\u26c5 Outlook: Generally positive with minor fluctuations",
+        "\ud83d\udd14 Environment: External stimulus detected (door/noise/visitor)",
+        "\ud83e\uddd8 Recommendation: Apply calming routine and reduce stimuli",
+        "\ud83d\udd52 Urgency: Medium \u2013 monitor and adjust routine this week"
+      ],
+      "trend_analysis": {
+        "trend": "Insufficient data",
+        "confidence": 0.0
+      }
+    },
+    "created_at": "2025-08-18T09:36:42.997793"
+  },
+  {
+    "user": "22r11a05n6@gcet.edu.in",
+    "result": {
+      "filename": "065322_golden_retrievermp3-84968.mp3",
+      "size_kb": 97.5,
+      "overall_score": 75.0,
+      "detailed_metrics": {
+        "intensity": 85,
+        "frequency": 90,
+        "duration": 80,
+        "pitch": 75,
+        "clarity": 85,
+        "emotional_stability": 55,
+        "communication_effectiveness": 70,
+        "behavioral_indicators": 60
+      },
+      "detected_emotions": [
+        "alert",
+        "anxious",
+        "stressed"
+      ],
+      "confidence_scores": {
+        "alert": 85,
+        "anxious": 70,
+        "stressed": 65
+      },
+      "behavioral_insights": [
+        "High alertness detected",
+        "Possible environmental stress"
+      ],
+      "primary_emotion": "alert",
+      "bark_type": "normal",
+      "mood_score": 70,
+      "analysis_quality": "High",
+      "report": {
+        "overview": {},
+        "detailed_analysis": {
+          "intensity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "High vocalization intensity - may indicate strong emotional state"
+          },
+          "frequency": {
+            "score": 90,
+            "status": "Excellent",
+            "details": "High vocalization frequency - active communication patterns"
+          },
+          "duration": {
+            "score": 80,
+            "status": "Excellent",
+            "details": "Long vocalization duration - sustained communication"
+          },
+          "pitch": {
+            "score": 75,
+            "status": "Good",
+            "details": "Moderate pitch vocalization - normal pitch range"
+          },
+          "clarity": {
+            "score": 85,
+            "status": "Excellent",
+            "details": "Clear vocalization - good communication clarity"
+          },
+          "emotional_stability": {
+            "score": 55,
+            "status": "Fair",
+            "details": "Low emotional stability - variable communication patterns"
+          },
+          "communication_effectiveness": {
+            "score": 70,
+            "status": "Good",
+            "details": "Effective communication - good message delivery"
+          },
+          "behavioral_indicators": {
+            "score": 60,
+            "status": "Good",
+            "details": "Good behavioral indicators - normal communication patterns"
+          }
+        },
+        "behavioral_insights": [],
+        "communication_patterns": {},
+        "recommendations": [],
+        "next_steps": [],
+        "monitoring_plan": {}
+      },
+      "recommendations": [
+        "Monitor communication patterns for any changes",
+        "Implement calming techniques and routine",
+        "Consider anxiety-reducing activities",
+        "Create safe, quiet environment",
+        "Consider anxiety management techniques"
+      ],
+      "potential_risks": [],
+      "predictions": [
+        "\u26c5 Outlook: Generally positive with minor fluctuations",
+        "\ud83d\udd14 Environment: External stimulus detected (door/noise/visitor)",
+        "\ud83e\uddd8 Recommendation: Apply calming routine and reduce stimuli",
+        "\u2796 Communication trend: Stable (confidence 70%)",
+        "\ud83d\udd52 Urgency: Medium \u2013 monitor and adjust routine this week"
+      ],
+      "trend_analysis": {
+        "trend": "Stable",
+        "confidence": 70
+      }
+    },
+    "created_at": "2025-08-18T11:56:52.502085"
+  }
+]

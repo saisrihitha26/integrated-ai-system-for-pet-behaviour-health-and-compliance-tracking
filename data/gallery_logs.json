@@ -1,0 +1,311 @@
+[
+  {
+    "id": "a374eaeb-3a5f-4b1c-9c65-5273eaa4a052",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "065322_golden_retrievermp3-84968.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-15T15:22:53.100492",
+    "bark_score": 75.0,
+    "detected_emotions": [
+      "alert",
+      "anxious",
+      "stressed"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "841166e0-4658-4018-8f56-cfa80de4fdfe",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "065322_golden_retrievermp3-84968.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-15T15:26:16.619731",
+    "bark_score": 75.0,
+    "detected_emotions": [
+      "alert",
+      "anxious",
+      "stressed"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "87f817da-8268-402a-9d73-44846ed9e152",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "065322_golden_retrievermp3-84968.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-15T15:26:17.527537",
+    "bark_score": 75.0,
+    "detected_emotions": [
+      "alert",
+      "anxious",
+      "stressed"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "a0ac4920-9985-4e82-9951-b6934bd04739",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "065322_golden_retrievermp3-84968.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-15T15:26:25.388616",
+    "bark_score": 75.0,
+    "detected_emotions": [
+      "alert",
+      "anxious",
+      "stressed"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "b4976c5a-5977-4682-beef-83c323a40b53",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "065322_golden_retrievermp3-84968.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-15T15:27:42.750725",
+    "bark_score": 75.0,
+    "detected_emotions": [
+      "alert",
+      "anxious",
+      "stressed"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "88d10493-36dd-40f8-81c8-57e8b95e1940",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "dog-eating-bread-76718.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-15T15:56:03.634086",
+    "bark_score": 70.6,
+    "detected_emotions": [
+      "stressed",
+      "in_pain",
+      "aggressive"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "896f8678-7f5c-4bbe-86ed-e2411fc84331",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "gettyimages-2160440665-640x640.jpg",
+    "file_type": "image",
+    "analysis_type": "health_analysis",
+    "upload_date": "2025-08-15T15:57:47.297080",
+    "health_score": 82.9,
+    "detected_conditions": [
+      "Rough or matted coat detected",
+      "Bright, alert eyes detected",
+      "Irregular skin pigmentation",
+      "Potential dehydration indicators",
+      "High activity indicators"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "67400213-0169-4ccb-bcb7-1a8fc616f429",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "e78ded90210b0c252f85e0d10b0619f5.jpg",
+    "file_type": "image",
+    "analysis_type": "health_analysis",
+    "upload_date": "2025-08-15T15:58:13.420457",
+    "health_score": 78.5,
+    "detected_conditions": [
+      "Rough or matted coat detected",
+      "Low coat shine detected",
+      "Eye redness detected",
+      "Irregular skin pigmentation",
+      "Potential dehydration indicators",
+      "High activity indicators",
+      "Positive mood indicators"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "50f70f2d-c1c8-49d5-bddc-b59aa79dc1bd",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "images.jpeg",
+    "file_type": "image",
+    "analysis_type": "health_analysis",
+    "upload_date": "2025-08-15T15:58:58.856360",
+    "health_score": 76.6,
+    "detected_conditions": [
+      "Rough or matted coat detected",
+      "Low coat shine detected",
+      "Eye redness detected",
+      "Skin redness detected",
+      "Irregular skin pigmentation",
+      "High activity indicators"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "307c0d53-c746-4778-9bfa-6a6847b346c9",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "065322_golden_retrievermp3-84968.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-15T15:59:54.288114",
+    "bark_score": 75.0,
+    "detected_emotions": [
+      "alert",
+      "anxious",
+      "stressed"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "764cd031-e574-488c-9079-32960b098bfd",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "dog-eating-bread-76718.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-15T16:01:58.498636",
+    "bark_score": 70.6,
+    "detected_emotions": [
+      "stressed",
+      "in_pain",
+      "aggressive"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "92bb6d3e-5f83-4208-80a7-3ec71754f703",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "065322_golden_retrievermp3-84968.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-15T16:02:08.667317",
+    "bark_score": 75.0,
+    "detected_emotions": [
+      "alert",
+      "anxious",
+      "stressed"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "9e4b0412-99e3-4a7d-b741-1fd20808d1fc",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "images.jpeg",
+    "file_type": "image",
+    "analysis_type": "health_analysis",
+    "upload_date": "2025-08-17T18:13:57.830108",
+    "health_score": 76.6,
+    "detected_conditions": [
+      "Rough or matted coat detected",
+      "Low coat shine detected",
+      "Eye redness detected",
+      "Skin redness detected",
+      "Irregular skin pigmentation",
+      "High activity indicators"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "d37961d2-9b81-400f-a5e0-b4f813dee206",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "065322_golden_retrievermp3-84968.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-17T18:21:11.101976",
+    "bark_score": 75.0,
+    "detected_emotions": [
+      "alert",
+      "anxious",
+      "stressed"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "67fe6d59-9e78-4f83-92c6-f0bfe6483844",
+    "user": "swethashinde0803@gmail.com",
+    "filename": "0460286dd9885bc507df8896d6c5b335.jpg",
+    "file_type": "image",
+    "analysis_type": "health_analysis",
+    "upload_date": "2025-08-18T09:34:43.383581",
+    "health_score": 82.2,
+    "detected_conditions": [
+      "Rough or matted coat detected",
+      "Low coat shine detected",
+      "Irregular skin pigmentation",
+      "High activity indicators"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "e92b6634-8ec3-41cd-b764-6c4c07b60811",
+    "user": "swethashinde0803@gmail.com",
+    "filename": "images (1).jpeg",
+    "file_type": "image",
+    "analysis_type": "health_analysis",
+    "upload_date": "2025-08-18T09:35:20.766813",
+    "health_score": 82.2,
+    "detected_conditions": [
+      "Rough or matted coat detected",
+      "Irregular skin pigmentation",
+      "Potential dehydration indicators",
+      "High activity indicators",
+      "Positive mood indicators"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "feb4b738-9500-4ff8-8b0d-e1419cafc60d",
+    "user": "swethashinde0803@gmail.com",
+    "filename": "071078_husky-dog-barking-and-quottalkingquot-38761.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-18T09:36:42.997793",
+    "bark_score": 75.0,
+    "detected_emotions": [
+      "alert",
+      "anxious",
+      "stressed"
+    ],
+    "pet_id": null
+  },
+  {
+    "user": "swethashinde0803@gmail.com",
+    "pet_id": "b6f9d397-05d4-4ae3-a267-86aa91e797f7",
+    "filename": "b6f9d397-05d4-4ae3-a267-86aa91e797f7_0460286dd9885bc507df8896d6c5b335.jpg",
+    "created_at": "2025-08-18T09:38:04.135316"
+  },
+  {
+    "id": "5ed24110-1083-44fd-9128-70fce2920318",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "images.jpeg",
+    "file_type": "image",
+    "analysis_type": "health_analysis",
+    "upload_date": "2025-08-18T11:55:54.534409",
+    "health_score": 76.6,
+    "detected_conditions": [
+      "Rough or matted coat detected",
+      "Low coat shine detected",
+      "Eye redness detected",
+      "Skin redness detected",
+      "Irregular skin pigmentation",
+      "High activity indicators"
+    ],
+    "pet_id": null
+  },
+  {
+    "id": "b3764bdd-3e86-43e9-841c-9e676c68a542",
+    "user": "22r11a05n6@gcet.edu.in",
+    "filename": "065322_golden_retrievermp3-84968.mp3",
+    "file_type": "audio",
+    "analysis_type": "bark_analysis",
+    "upload_date": "2025-08-18T11:56:52.502085",
+    "bark_score": 75.0,
+    "detected_emotions": [
+      "alert",
+      "anxious",
+      "stressed"
+    ],
+    "pet_id": null
+  }
+]

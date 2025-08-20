@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Bark Analyzer - Pet Mood Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-orange-50 via-amber-50 to-emerald-50 relative overflow-x-hidden">
+
+    <!-- Animated pet-themed background elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <!-- Pastel pet silhouettes -->
+        <div class="absolute top-16 left-16 text-rose-200 text-6xl opacity-15 transform hover:scale-110 transition-all duration-500" style="animation: petFloat 12s ease-in-out infinite;"><i class="fas fa-cat"></i></div>
+        <div class="absolute bottom-24 right-16 text-amber-200 text-5xl opacity-20 transform hover:scale-110 transition-all duration-500" style="animation: petFloat 15s ease-in-out infinite reverse;"><i class="fas fa-dog"></i></div>
+        <div class="absolute top-1/4 right-20 text-emerald-200 text-4xl opacity-10 transform hover:scale-110 transition-all duration-500" style="animation: petBounce 8s ease-in-out infinite;"><i class="fas fa-fish"></i></div>
+        
+        <!-- Floating paw prints -->
+        <div class="absolute top-10 left-10 text-rose-300 text-4xl opacity-20 transform hover:scale-110 transition-transform duration-300" style="animation: pawRotate 20s linear infinite;"><i class="fas fa-paw"></i></div>
+        <div class="absolute bottom-20 right-20 text-peach-300 text-5xl opacity-15 transform hover:scale-110 transition-transform duration-300" style="animation: pawRotate 25s linear infinite reverse;"><i class="fas fa-paw"></i></div>
+        
+        <!-- Gradient orbs -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-rose-100 via-pink-50 to-transparent rounded-full opacity-25 blur-3xl" style="animation: orbPulse 8s ease-in-out infinite;"></div>
+        <div class="absolute bottom-0 left-0 w-56 h-56 bg-gradient-to-tr from-amber-100 via-orange-50 to-transparent rounded-full opacity-20 blur-2xl" style="animation: orbPulse 6s ease-in-out infinite reverse;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative z-10 bg-white/80 backdrop-blur-md shadow-lg border-b border-purple-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <i class="fas fa-paw text-purple-600 text-2xl"></i>
+                        <span class="text-xl font-bold text-purple-800">AI Pet Care</span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/dashboard" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="/bark_analyzer" class="text-purple-600 border-b-2 border-purple-600 px-3 py-2 text-sm font-medium">
+                        <i class="fas fa-microphone mr-2"></i>Bark Analyzer
+                    </a>
+                    <a href="/gallery" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-images mr-2"></i>Gallery
+                    </a>
+                    
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-user-circle text-lg"></i>
+                            <span>John Doe</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- Header Section -->
+            <div class="text-center mb-8">
+                <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-4 rounded-full w-20 h-20 mx-auto mb-4 shadow-lg">
+                    <i class="fas fa-microphone text-white text-4xl"></i>
+                </div>
+                <h1 class="text-4xl font-bold text-purple-800 mb-2">AI Bark Analyzer 🎙️</h1>
+                <p class="text-gray-600 text-lg">Understand your pet's emotions through sound analysis</p>
+            </div>
+
+            <!-- Upload Section -->
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-blue-100 mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Upload Audio for Analysis</h2>
+                
+                <div class="max-w-md mx-auto">
+                    <div class="border-2 border-dashed border-blue-300 rounded-xl p-8 text-center hover:border-blue-400 transition-colors cursor-pointer mb-6" id="audio-upload">
+                        <i class="fas fa-file-audio text-blue-400 text-5xl mb-4"></i>
+                        <p class="text-gray-700 font-medium mb-2">Drop audio file here or click to upload</p>
+                        <p class="text-sm text-gray-500 mb-4">Supports MP3, WAV, M4A up to 10MB</p>
+                        <input type="file" class="hidden" accept="audio/*" id="audioFile">
+                        <div class="text-xs text-gray-400">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Best results with 5-30 second recordings
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white py-4 rounded-xl font-bold text-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed" id="analyzeBtn" disabled>
+                        <i class="fas fa-magic mr-2"></i>Analyze Mood
+                    </button>
+                </div>
+            </div>
+
+            <!-- Analysis Results -->
+            <div id="resultsSection" class="hidden">
+                <!-- Enhanced Results Display -->
+                <div id="bark-results" class="space-y-6">
+                    <!-- Results will be dynamically populated here -->
+                </div>
+            </div>
+
+            <!-- Loading Animation -->
+            <div id="loadingSection" class="hidden">
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-12 shadow-xl border border-blue-100 text-center">
+                    <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-500 mx-auto mb-4"></div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Analyzing Audio...</h3>
+                    <p class="text-gray-600">Our AI is processing your pet's sounds</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        const audioUpload = document.getElementById('audio-upload');
+        const audioFile = document.getElementById('audioFile');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const loadingSection = document.getElementById('loadingSection');
+        const resultsSection = document.getElementById('resultsSection');
+
+        // File upload handling
+        audioUpload.addEventListener('click', () => audioFile.click());
+
+        audioFile.addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                const file = e.target.files[0];
+                audioUpload.innerHTML = `
+                    <i class="fas fa-file-audio text-green-400 text-5xl mb-4"></i>
+                    <p class="text-gray-700 font-medium mb-2">Audio file selected</p>
+                    <p class="text-sm text-green-600 font-medium">${file.name}</p>
+                    <p class="text-xs text-gray-500 mt-2">Click to select a different file</p>
+                `;
+                audioUpload.classList.remove('border-blue-300');
+                audioUpload.classList.add('border-green-300', 'bg-green-50');
+                analyzeBtn.disabled = false;
+            }
+        });
+
+        // Real analysis function
+        analyzeBtn.addEventListener('click', function() {
+            const file = audioFile.files[0];
+            if (!file) return;
+
+            loadingSection.classList.remove('hidden');
+            resultsSection.classList.add('hidden');
+
+            const formData = new FormData();
+            formData.append('audio', file);
+
+            fetch('/api/analyze_bark', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                displayBarkResults(data);
+                loadingSection.classList.add('hidden');
+                resultsSection.classList.remove('hidden');
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Analysis failed. Please try again.');
+                loadingSection.classList.add('hidden');
+            });
+        });
+
+        // Display enhanced bark results
+        function displayBarkResults(data) {
+            const resultsEl = document.getElementById('bark-results');
+            resultsEl.innerHTML = '';
+            
+            // Overall Score
+            if (data.overall_score) {
+                const score = data.overall_score;
+                const scoreClass = getBarkScoreClass(score);
+                const emoji = getBarkEmoji(score);
+                
+                const scoreHtml = `
+                    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-${scoreClass === 'excellent' ? 'green' : scoreClass === 'good' ? 'blue' : scoreClass === 'warning' ? 'yellow' : 'red'}-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">${emoji} Overall Communication Score</h3>
+                                <div class="text-3xl font-bold text-${scoreClass === 'excellent' ? 'green' : scoreClass === 'good' ? 'blue' : scoreClass === 'warning' ? 'yellow' : 'red'}-600 mb-2">
+                                    ${score}% ${getBarkStatus(score)}
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="bg-${scoreClass === 'excellent' ? 'green' : scoreClass === 'good' ? 'blue' : scoreClass === 'warning' ? 'yellow' : 'red'}-500 h-3 rounded-full transition-all duration-1000" style="width: ${score}%"></div>
+                                </div>
+                                ${data.analysis_quality ? `<p class="text-sm mt-2 text-gray-600">Analysis Quality: ${data.analysis_quality}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                resultsEl.innerHTML += scoreHtml;
+            }
+            
+            // Detailed Metrics
+            if (data.detailed_metrics) {
+                let metricsHtml = '<div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-blue-100">';
+                metricsHtml += '<h3 class="font-bold text-lg mb-4">📊 Communication Metrics</h3>';
+                metricsHtml += '<div class="grid grid-cols-2 md:grid-cols-4 gap-4">';
+                
+                Object.entries(data.detailed_metrics).forEach(([metric, score]) => {
+                    const metricClass = getBarkScoreClass(score);
+                    const metricEmoji = getBarkMetricEmoji(metric);
+                    const metricName = metric.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                    
+                    metricsHtml += `
+                        <div class="p-4 bg-gray-50 rounded-lg border">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-sm">${metricEmoji} ${metricName}</span>
+                                <span class="text-sm font-bold text-${metricClass === 'excellent' ? 'green' : metricClass === 'good' ? 'blue' : metricClass === 'warning' ? 'yellow' : 'red'}-600">${score}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-${metricClass === 'excellent' ? 'green' : metricClass === 'good' ? 'blue' : metricClass === 'warning' ? 'yellow' : 'red'}-500 h-2 rounded-full" style="width: ${score}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                metricsHtml += '</div></div>';
+                resultsEl.innerHTML += metricsHtml;
+            }
+            
+            // Detected Emotions
+            if (data.detected_emotions && data.detected_emotions.length > 0) {
+                let emotionsHtml = '<div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-purple-100">';
+                emotionsHtml += '<h3 class="font-bold text-lg mb-4">🎭 Detected Emotions</h3>';
+                emotionsHtml += '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">';
+                
+                data.detected_emotions.forEach(emotion => {
+                    const confidence = data.confidence_scores[emotion] || 0;
+                    const confidenceClass = confidence > 80 ? 'text-green-600' : confidence > 60 ? 'text-yellow-600' : 'text-red-600';
+                    const emotionEmoji = getEmotionEmoji(emotion);
+                    
+                    emotionsHtml += `
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg border">
+                            <div class="flex items-center">
+                                <span class="text-2xl mr-3">${emotionEmoji}</span>
+                                <span class="font-medium capitalize">${emotion.replace('_', ' ')}</span>
+                            </div>
+                            <span class="text-sm font-bold ${confidenceClass}">${confidence}% confidence</span>
+                        </div>
+                    `;
+                });
+                
+                emotionsHtml += '</div></div>';
+                resultsEl.innerHTML += emotionsHtml;
+            }
+            
+            // Behavioral Insights
+            if (data.behavioral_insights && data.behavioral_insights.length > 0) {
+                let insightsHtml = '<div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-green-100">';
+                insightsHtml += '<h3 class="font-bold text-lg mb-4">🧠 Behavioral Insights</h3>';
+                insightsHtml += '<div class="space-y-3">';
+                
+                data.behavioral_insights.forEach(insight => {
+                    insightsHtml += `
+                        <div class="flex items-start p-3 bg-green-50 rounded-lg border border-green-200">
+                            <i class="fas fa-lightbulb text-green-600 mt-1 mr-3"></i>
+                            <span class="text-green-800">${insight}</span>
+                        </div>
+                    `;
+                });
+                
+                insightsHtml += '</div></div>';
+                resultsEl.innerHTML += insightsHtml;
+            }
+            
+            // Recommendations
+            if (data.recommendations && data.recommendations.length > 0) {
+                let recommendationsHtml = '<div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-orange-100">';
+                recommendationsHtml += '<h3 class="font-bold text-lg mb-4">💡 Recommendations</h3>';
+                recommendationsHtml += '<div class="space-y-3">';
+                
+                data.recommendations.forEach(rec => {
+                    recommendationsHtml += `
+                        <div class="flex items-start p-3 bg-orange-50 rounded-lg border border-orange-200">
+                            <i class="fas fa-check-circle text-orange-600 mt-1 mr-3"></i>
+                            <span class="text-orange-800">${rec}</span>
+                        </div>
+                    `;
+                });
+                
+                recommendationsHtml += '</div></div>';
+                resultsEl.innerHTML += recommendationsHtml;
+            }
+
+            // Advanced Predictions (emoji-rich)
+            if (data.predictions && data.predictions.length > 0) {
+                let predsHtml = '<div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-indigo-100">';
+                predsHtml += '<h3 class="font-bold text-lg mb-4">🔮 Predictions</h3>';
+                predsHtml += '<div class="space-y-3">';
+
+                data.predictions.forEach(p => {
+                    predsHtml += `
+                        <div class="flex items-start p-3 bg-indigo-50 rounded-lg border border-indigo-200">
+                            <i class="fas fa-crystal-ball text-indigo-600 mt-1 mr-3"></i>
+                            <span class="text-indigo-800">${p}</span>
+                        </div>
+                    `;
+                });
+
+                predsHtml += '</div></div>';
+                resultsEl.innerHTML += predsHtml;
+            }
+            
+            // Risks
+            if (data.potential_risks && data.potential_risks.length > 0) {
+                let risksHtml = '<div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-red-100">';
+                risksHtml += '<h3 class="font-bold text-lg mb-4">⚠️ Potential Risks</h3>';
+                risksHtml += '<div class="space-y-3">';
+                
+                data.potential_risks.forEach(risk => {
+                    risksHtml += `
+                        <div class="flex items-start p-3 bg-red-50 rounded-lg border border-red-200">
+                            <i class="fas fa-exclamation-triangle text-red-600 mt-1 mr-3"></i>
+                            <span class="text-red-800">${risk}</span>
+                        </div>
+                    `;
+                });
+                
+                risksHtml += '</div></div>';
+                resultsEl.innerHTML += risksHtml;
+            }
+            
+            // Health Trends
+            if (data.trend_analysis) {
+                const trend = data.trend_analysis;
+                if (trend.trend !== 'Insufficient data') {
+                    let trendHtml = '<div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-blue-100">';
+                    trendHtml += '<h3 class="font-bold text-lg mb-4">📈 Communication Trends</h3>';
+                    trendHtml += `<p class="text-blue-800"><strong>Trend:</strong> ${trend.trend}</p>`;
+                    if (trend.confidence > 0) {
+                        trendHtml += `<p class="text-blue-800"><strong>Confidence:</strong> ${trend.confidence}%</p>`;
+                    }
+                    trendHtml += '</div>';
+                    resultsEl.innerHTML += trendHtml;
+                }
+            }
+        }
+        
+        function getBarkScoreClass(score) {
+            if (score >= 80) return 'excellent';
+            if (score >= 60) return 'good';
+            if (score >= 40) return 'warning';
+            return 'danger';
+        }
+        
+        function getBarkEmoji(score) {
+            if (score >= 80) return '🎉';
+            if (score >= 60) return '😊';
+            if (score >= 40) return '😐';
+            return '😟';
+        }
+        
+        function getBarkStatus(score) {
+            if (score >= 80) return 'Excellent';
+            if (score >= 60) return 'Good';
+            if (score >= 40) return 'Fair';
+            if (score >= 20) return 'Poor';
+            return 'Critical';
+        }
+        
+        function getBarkMetricEmoji(metric) {
+            const emojiMap = {
+                'intensity': '🔊',
+                'frequency': '📡',
+                'duration': '⏱️',
+                'pitch': '🎵',
+                'clarity': '🎯',
+                'emotional_stability': '🧘',
+                'communication_effectiveness': '💬',
+                'behavioral_indicators': '🐾'
+            };
+            return emojiMap[metric] || '🔍';
+        }
+        
+        function getEmotionEmoji(emotion) {
+            const emojiMap = {
+                'happy': '😊',
+                'playful': '🎾',
+                'hungry': '🍽️',
+                'sad': '😢',
+                'anxious': '😰',
+                'stressed': '😤',
+                'in_pain': '😣',
+                'alert': '👁️',
+                'aggressive': '😠'
+            };
+            return emojiMap[emotion] || '😐';
+        }
+    </script>
+
+    <!-- Custom pet-themed animations -->
+    <style>
+        :root {
+            --peach-300: #fed7aa;
+        }
+        
+        @keyframes petFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            33% { transform: translateY(-15px) rotate(1deg); }
+            66% { transform: translateY(-5px) rotate(-1deg); }
+        }
+        
+        @keyframes petBounce {
+            0%, 100% { transform: translateX(0px) translateY(0px) scale(1); }
+            25% { transform: translateX(-5px) translateY(-4px) scale(1.05); }
+            50% { transform: translateX(3px) translateY(-8px) scale(0.98); }
+            75% { transform: translateX(-3px) translateY(-2px) scale(1.02); }
+        }
+        
+        @keyframes pawRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); opacity: 0.25; }
+            50% { transform: scale(1.1); opacity: 0.15; }
+        }
+
+        /* Progress bar animations */
+        .progress-bar {
+            animation: fillProgress 1.5s ease-out forwards;
+        }
+        
+        @keyframes fillProgress {
+            from { width: 0%; }
+        }
+    </style>
+</body>
+</html>

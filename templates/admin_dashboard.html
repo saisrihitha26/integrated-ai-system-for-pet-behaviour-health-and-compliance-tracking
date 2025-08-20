@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - AI Pet Care</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-gradient-to-br from-rose-50 via-orange-50 via-amber-50 to-emerald-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-3xl font-bold text-purple-800">Admin Dashboard</h1>
+      <a href="/dashboard" class="text-purple-600 hover:text-purple-700"><i class="fas fa-arrow-left mr-2"></i>User View</a>
+    </div>
+
+    <!-- Overview Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white/80 rounded-xl p-6 shadow border"><p class="text-gray-600">Total Users</p><p class="text-3xl font-bold text-purple-800">{{ total_users }}</p></div>
+      <div class="bg-white/80 rounded-xl p-6 shadow border"><p class="text-gray-600">Total Pets</p><p class="text-3xl font-bold text-purple-800">{{ total_pets }}</p></div>
+      <div class="bg-white/80 rounded-xl p-6 shadow border"><p class="text-gray-600">Overdue Vaccinations</p><p class="text-3xl font-bold text-red-600">{{ overdue_vax }}</p></div>
+      <div class="bg-white/80 rounded-xl p-6 shadow border"><p class="text-gray-600">Recent Gallery Uploads</p><p class="text-3xl font-bold text-emerald-700">{{ recent_gallery|length }}</p></div>
+    </div>
+
+    <!-- Quick access to full data overview -->
+    <div class="mb-8">
+      <a href="#full-data-overview" class="inline-flex items-center px-4 py-2 rounded-lg text-white bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow">
+        <i class="fas fa-database mr-2"></i> Open Full Admin Data
+      </a>
+    </div>
+
+    <!-- AI Accuracy Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 mb-8">
+      <div class="bg-white/80 rounded-xl p-6 shadow border border-blue-100">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600">AI Health Analysis Accuracy</p>
+            <p class="text-4xl font-extrabold text-blue-700">{{ health_accuracy_pct }}<span class="text-2xl">%</span></p>
+            <p class="text-xs text-gray-500">Avg confidence: {{ health_avg_conf }}%</p>
+          </div>
+          <div class="bg-blue-100 p-4 rounded-full"><i class="fas fa-heartbeat text-blue-600 text-2xl"></i></div>
+        </div>
+      </div>
+      <div class="bg-white/80 rounded-xl p-6 shadow border border-indigo-100">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-600">Bark Analyzer Accuracy</p>
+            <p class="text-4xl font-extrabold text-indigo-700">{{ bark_accuracy_pct }}<span class="text-2xl">%</span></p>
+            <p class="text-xs text-gray-500">Avg confidence: {{ bark_avg_conf }}%</p>
+          </div>
+          <div class="bg-indigo-100 p-4 rounded-full"><i class="fas fa-dog text-indigo-600 text-2xl"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Bark Analyses -->
+    <div class="bg-white/80 rounded-xl p-6 shadow border mb-8">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3"><i class="fas fa-dog mr-2"></i>Recent Bark Analyses</h2>
+      <div class="divide-y">
+        {% for item in recent_barks %}
+        <div class="py-2 text-sm text-gray-700">{{ item.created_at }} • {{ item.result.filename }} • {{ item.result.emotion }} • type {{ item.result.bark_type }} • mood {{ item.result.mood_score }}</div>
+        {% else %}
+        <div class="text-gray-500">No recent bark analyses</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="bg-white/80 rounded-xl p-6 shadow border mb-8">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3"><i class="fas fa-users mr-2"></i>Users</h2>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">Email</th><th class="py-2 pr-6"># Pets</th></tr></thead>
+          <tbody>
+            {% for email, u in users.items() if email != 'admin@petcare.com' and email != 'adminpetcare@gmail.com' %}
+            <tr class="border-t"><td class="py-2 pr-6">{{ email }}</td><td class="py-2 pr-6">{{ (u.pets or [])|length }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Pets List -->
+    <div class="bg-white/80 rounded-xl p-6 shadow border mb-8">
+      <h2 class="text-xl font-semibold text-gray-800 mb-3"><i class="fas fa-paw mr-2"></i>Pets</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for pid, p in pets.items() if p.owner != 'admin@petcare.com' and p.owner != 'adminpetcare@gmail.com' %}
+        <div class="p-4 border rounded-xl bg-white/70">
+          <div class="font-semibold text-gray-800">{{ p.name }} <span class="text-gray-500">({{ p.type or 'Pet' }})</span></div>
+          <div class="text-xs text-gray-600">Owner: {{ p.owner }}</div>
+          <div class="text-xs text-gray-600">Breed: {{ p.breed or '-' }} • Age: {{ p.age or '-' }} • Weight: {{ p.weight or '-' }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Data Overview -->
+  <div id="full-data-overview" class="mt-10 space-y-10">
+    <h2 class="text-2xl font-bold text-gray-800">Full Data Overview</h2>
+
+    <!-- Users and Pets -->
+    <div class="bg-white/80 rounded-2xl p-6 shadow border">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-users mr-2"></i>Users & Pets</h3>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">Email</th><th class="py-2 pr-6">Pets</th></tr></thead>
+          <tbody>
+            {% for email, u in users.items() if email != 'admin@petcare.com' and email != 'adminpetcare@gmail.com' %}
+            <tr class="border-t">
+              <td class="py-2 pr-6 align-top">{{ email }}</td>
+              <td class="py-2 pr-6">
+                <div class="space-y-1">
+                  {% for pid in (u.pets or []) %}
+                    {% set p = pets.get(pid) %}
+                    <div class="text-gray-800">• {{ p.name if p else pid }} <span class="text-gray-500">({{ p.type if p else '-' }})</span> — Breed: {{ p.breed if p else '-' }}, Age: {{ p.age if p else '-' }}, Weight: {{ p.weight if p else '-' }}</div>
+                  {% else %}
+                    <div class="text-gray-500">No pets</div>
+                  {% endfor %}
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Vaccinations -->
+    <div class="bg-white/80 rounded-2xl p-6 shadow border">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-syringe mr-2"></i>Vaccinations</h3>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">ID</th><th class="py-2 pr-6">Pet</th><th class="py-2 pr-6">Vaccine</th><th class="py-2 pr-6">Given</th><th class="py-2 pr-6">Next Due</th></tr></thead>
+          <tbody>
+            {% for vid, v in vaccinations.items() %}
+            {% set p = pets.get(v.pet_id) %}
+            <tr class="border-t"><td class="py-2 pr-6">{{ vid }}</td><td class="py-2 pr-6">{{ p.name if p else v.pet_id }}</td><td class="py-2 pr-6">{{ v.vaccine_name }}</td><td class="py-2 pr-6">{{ v.date_given or '-' }}</td><td class="py-2 pr-6">{{ v.next_due or '-' }}</td></tr>
+            {% else %}
+            <tr><td colspan="5" class="py-2 text-gray-500">No vaccination records</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Reminders -->
+    <div class="bg-white/80 rounded-2xl p-6 shadow border">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-bell mr-2"></i>Reminders</h3>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">ID</th><th class="py-2 pr-6">Pet</th><th class="py-2 pr-6">Type</th><th class="py-2 pr-6">Title</th><th class="py-2 pr-6">Date</th><th class="py-2 pr-6">Completed</th></tr></thead>
+          <tbody>
+            {% for rid, r in reminders.items() %}
+            {% set p = pets.get(r.pet_id) %}
+            <tr class="border-t"><td class="py-2 pr-6">{{ rid }}</td><td class="py-2 pr-6">{{ p.name if p else r.pet_id }}</td><td class="py-2 pr-6">{{ r.type }}</td><td class="py-2 pr-6">{{ r.title }}</td><td class="py-2 pr-6">{{ r.reminder_date }}</td><td class="py-2 pr-6">{{ 'Yes' if r.completed else 'No' }}</td></tr>
+            {% else %}
+            <tr><td colspan="6" class="py-2 text-gray-500">No reminders</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Water Intakes -->
+    <div class="bg-white/80 rounded-2xl p-6 shadow border">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-glass-water mr-2"></i>Water Intakes</h3>
+      <div class="space-y-4 text-sm">
+        {% for email, days in water_intakes.items() if email != 'admin@petcare.com' and email != 'adminpetcare@gmail.com' %}
+          <div>
+            <div class="font-semibold text-gray-800 mb-1">{{ email }}</div>
+            <div class="overflow-x-auto">
+              <table class="min-w-full">
+                <thead><tr class="text-left text-gray-600"><th class="py-1 pr-6">Date</th><th class="py-1 pr-6">Entries</th><th class="py-1 pr-6">Total (ml)</th></tr></thead>
+                <tbody>
+                  {% for d, entries in days.items() %}
+                  <tr class="border-t">
+                    <td class="py-1 pr-6 align-top">{{ d }}</td>
+                    <td class="py-1 pr-6">
+                      <div class="space-y-1">
+                        {% for e in entries %}
+                          {% set p = pets.get(e.pet_id) %}
+                          <div>• {{ e.time }} — {{ e.amount }} ml ({{ p.name if p else e.pet_id }})</div>
+                        {% endfor %}
+                      </div>
+                    </td>
+                    <td class="py-1 pr-6">{{ entries | sum(attribute='amount') }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        {% else %}
+          <div class="text-gray-500">No water intake data</div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Health Logs -->
+    <div class="bg-white/80 rounded-2xl p-6 shadow border">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-notes-medical mr-2"></i>Health Analysis Logs</h3>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">When</th><th class="py-2 pr-6">File</th><th class="py-2 pr-6">Score</th><th class="py-2 pr-6">Conditions</th></tr></thead>
+          <tbody>
+            {% for item in health_logs %}
+            <tr class="border-t">
+              <td class="py-2 pr-6">{{ item.created_at }}</td>
+              <td class="py-2 pr-6">{{ item.result.filename or '-' }}</td>
+              <td class="py-2 pr-6">{{ item.result.health_score or '-' }}</td>
+              <td class="py-2 pr-6">{{ (item.result.detected_conditions or []) | join(', ') }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="py-2 text-gray-500">No health logs</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bark Logs -->
+    <div class="bg-white/80 rounded-2xl p-6 shadow border">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-dog mr-2"></i>Bark Analysis Logs</h3>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">When</th><th class="py-2 pr-6">File</th><th class="py-2 pr-6">Emotion</th><th class="py-2 pr-6">Mood</th><th class="py-2 pr-6">Type</th></tr></thead>
+          <tbody>
+            {% for item in bark_logs %}
+            <tr class="border-t">
+              <td class="py-2 pr-6">{{ item.created_at }}</td>
+              <td class="py-2 pr-6">{{ item.result.filename or '-' }}</td>
+              <td class="py-2 pr-6">{{ item.result.emotion or '-' }}</td>
+              <td class="py-2 pr-6">{{ item.result.mood_score or '-' }}</td>
+              <td class="py-2 pr-6">{{ item.result.bark_type or '-' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="py-2 text-gray-500">No bark logs</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Gallery Logs -->
+    <div class="bg-white/80 rounded-2xl p-6 shadow border">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-photo-film mr-2"></i>Gallery Logs</h3>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">ID</th><th class="py-2 pr-6">Type</th><th class="py-2 pr-6">Filename</th><th class="py-2 pr-6">Analysis</th><th class="py-2 pr-6">When</th></tr></thead>
+          <tbody>
+            {% for g in gallery_logs %}
+            <tr class="border-t">
+              <td class="py-2 pr-6">{{ g.id }}</td>
+              <td class="py-2 pr-6">{{ g.file_type }}</td>
+              <td class="py-2 pr-6">{{ g.filename }}</td>
+              <td class="py-2 pr-6">{{ g.analysis_type }}</td>
+              <td class="py-2 pr-6">{{ g.upload_date }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="py-2 text-gray-500">No gallery logs</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Symptoms -->
+    <div class="bg-white/80 rounded-2xl p-6 shadow border">
+      <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-stethoscope mr-2"></i>Symptoms</h3>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">ID</th><th class="py-2 pr-6">Pet</th><th class="py-2 pr-6">Type</th><th class="py-2 pr-6">Severity</th><th class="py-2 pr-6">Notes</th><th class="py-2 pr-6">When</th></tr></thead>
+          <tbody>
+            {% for sid, s in symptoms.items() %}
+            {% set p = pets.get(s.pet_id) %}
+            <tr class="border-t"><td class="py-2 pr-6">{{ sid }}</td><td class="py-2 pr-6">{{ p.name if p else s.pet_id }}</td><td class="py-2 pr-6">{{ s.type }}</td><td class="py-2 pr-6">{{ s.severity }}</td><td class="py-2 pr-6">{{ s.notes }}</td><td class="py-2 pr-6">{{ s.created_at }}</td></tr>
+            {% else %}
+            <tr><td colspan="6" class="py-2 text-gray-500">No symptoms recorded</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AI Pet Care Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-orange-50 via-amber-50 to-emerald-50 relative overflow-x-hidden">
+
+    <!-- Animated pet-themed background elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <!-- Pastel pet silhouettes -->
+        <div class="absolute top-16 left-16 text-rose-200 text-6xl opacity-15 transform hover:scale-110 transition-all duration-500" style="animation: petFloat 12s ease-in-out infinite;"><i class="fas fa-cat"></i></div>
+        <div class="absolute bottom-24 right-16 text-amber-200 text-5xl opacity-20 transform hover:scale-110 transition-all duration-500" style="animation: petFloat 15s ease-in-out infinite reverse;"><i class="fas fa-dog"></i></div>
+        <div class="absolute top-1/4 right-20 text-emerald-200 text-4xl opacity-10 transform hover:scale-110 transition-all duration-500" style="animation: petBounce 8s ease-in-out infinite;"><i class="fas fa-fish"></i></div>
+        
+        <!-- Floating paw prints -->
+        <div class="absolute top-10 left-10 text-rose-300 text-4xl opacity-20 transform hover:scale-110 transition-transform duration-300" style="animation: pawRotate 20s linear infinite;"><i class="fas fa-paw"></i></div>
+        <div class="absolute bottom-20 right-20 text-peach-300 text-5xl opacity-15 transform hover:scale-110 transition-transform duration-300" style="animation: pawRotate 25s linear infinite reverse;"><i class="fas fa-paw"></i></div>
+        
+        <!-- Gradient orbs -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-rose-100 via-pink-50 to-transparent rounded-full opacity-25 blur-3xl" style="animation: orbPulse 8s ease-in-out infinite;"></div>
+        <div class="absolute bottom-0 left-0 w-56 h-56 bg-gradient-to-tr from-amber-100 via-orange-50 to-transparent rounded-full opacity-20 blur-2xl" style="animation: orbPulse 6s ease-in-out infinite reverse;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative z-10 bg-white/80 backdrop-blur-md shadow-lg border-b border-purple-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <i class="fas fa-paw text-purple-600 text-2xl"></i>
+                        <span class="text-xl font-bold text-purple-800">AI Pet Care Admin</span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/admin_dashboard" class="text-purple-600 border-b-2 border-purple-600 px-3 py-2 text-sm font-medium">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Admin Dashboard
+                    </a>
+                    <a href="/users" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-users mr-2"></i>Users
+                    </a>
+                    <a href="/pets" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-heart mr-2"></i>Pets
+                    </a>
+                    <a href="/analytics" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-chart-line mr-2"></i>Analytics
+                    </a>
+                    
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-user-shield text-lg"></i>
+                            <span>Admin</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-1">
+                                <a href="/admin_profile" class="block px-4 py-2 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600">
+                                    <i class="fas fa-user mr-2"></i>Admin Profile
+                                </a>
+                                <a href="/system_settings" class="block px-4 py-2 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600">
+                                    <i class="fas fa-cog mr-2"></i>System Settings
+                                </a>
+                                <hr class="my-1">
+                                <a href="/logout" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:hidden">
+                    <button type="button" class="text-gray-700 hover:text-purple-600" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- Welcome Section -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-purple-800 mb-2">Admin Dashboard 👑</h1>
+                <p class="text-gray-600">Manage your AI Pet Care platform</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-purple-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Total Users</p>
+                            <p class="text-2xl font-bold text-purple-800">1,247</p>
+                            <p class="text-xs text-green-600">+12% this month</p>
+                        </div>
+                        <div class="bg-purple-100 p-3 rounded-full">
+                            <i class="fas fa-users text-purple-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-pink-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Total Pets</p>
+                            <p class="text-2xl font-bold text-pink-600">3,891</p>
+                            <p class="text-xs text-green-600">+8% this month</p>
+                        </div>
+                        <div class="bg-pink-100 p-3 rounded-full">
+                            <i class="fas fa-heart text-pink-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-orange-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">AI Analyses</p>
+                            <p class="text-2xl font-bold text-orange-600">15,632</p>
+                            <p class="text-xs text-green-600">+24% this month</p>
+                        </div>
+                        <div class="bg-orange-100 p-3 rounded-full">
+                            <i class="fas fa-brain text-orange-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-green-100">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600 mb-1">Active Sessions</p>
+                            <p class="text-2xl font-bold text-green-600">892</p>
+                            <p class="text-xs text-blue-600">Real-time</p>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <i class="fas fa-satellite-dish text-green-600 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Management Tools Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                
+                <!-- User Management -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-purple-100">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 p-3 rounded-xl">
+                            <i class="fas fa-users text-white text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-bold text-gray-800">User Management</h2>
+                            <p class="text-gray-600 text-sm">Manage user accounts and permissions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-4 bg-purple-50 rounded-lg">
+                            <div>
+                                <p class="font-medium text-gray-800">New Registrations Today</p>
+                                <p class="text-sm text-gray-600">24 users joined</p>
+                            </div>
+                            <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-semibold">+24</span>
+                        </div>
+                        
+                        <button class="w-full bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white py-3 rounded-xl font-semibold transition-all duration-200">
+                            <i class="fas fa-cog mr-2"></i>Manage Users
+                        </button>
+                    </div>
+                </div>
+
+                <!-- System Analytics -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-blue-100">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-gradient-to-r from-blue-500 to-cyan-500 p-3 rounded-xl">
+                            <i class="fas fa-chart-line text-white text-2xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h2 class="text-xl font-bold text-gray-800">System Analytics</h2>
+                            <p class="text-gray-600 text-sm">Monitor platform performance</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-4 bg-blue-50 rounded-lg">
+                            <div>
+                                <p class="font-medium text-gray-800">Server Uptime</p>
+                                <p class="text-sm text-gray-600">99.9% this month</p>
+                            </div>
+                            <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">Excellent</span>
+                        </div>
+                        
+                        <button class="w-full bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white py-3 rounded-xl font-semibold transition-all duration-200">
+                            <i class="fas fa-chart-bar mr-2"></i>View Analytics
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Users -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Recent Users Table -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-gray-100">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Recent Users</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gradient-to-br from-purple-200 to-pink-300 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-purple-600"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="font-medium text-gray-800">Sarah Johnson</p>
+                                    <p class="text-sm text-gray-600">sarah@email.com</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-green-600 bg-green-100 px-2 py-1 rounded-full">Active</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-200 to-cyan-300 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-blue-600"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="font-medium text-gray-800">Mike Chen</p>
+                                    <p class="text-sm text-gray-600">mike@email.com</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-green-600 bg-green-100 px-2 py-1 rounded-full">Active</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gradient-to-br from-orange-200 to-red-300 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user text-orange-600"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <p class="font-medium text-gray-800">Emma Davis</p>
+                                    <p class="text-sm text-gray-600">emma@email.com</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-yellow-600 bg-yellow-100 px-2 py-1 rounded-full">Pending</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Status -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-gray-100">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">System Status</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-green-600 text-xl mr-3"></i>
+                                <div>
+                                    <p class="font-medium text-gray-800">API Server</p>
+                                    <p class="text-sm text-gray-600">All services operational</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-green-600 font-semibold">Healthy</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+                            <div class="flex items-center">
+                                <i class="fas fa-database text-green-600 text-xl mr-3"></i>
+                                <div>
+                                    <p class="font-medium text-gray-800">Database</p>
+                                    <p class="text-sm text-gray-600">Connection stable</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-green-600 font-semibold">Healthy</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-400">
+                            <div class="flex items-center">
+                                <i class="fas fa-brain text-yellow-600 text-xl mr-3"></i>
+                                <div>
+                                    <p class="font-medium text-gray-800">AI Processing</p>
+                                    <p class="text-sm text-gray-600">High load detected</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-yellow-600 font-semibold">Warning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-xl border border-gray-100">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6">Quick Actions</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <button class="p-6 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl border border-purple-200 hover:shadow-lg transition-all duration-200">
+                        <i class="fas fa-user-plus text-purple-600 text-2xl mb-3"></i>
+                        <p class="font-semibold text-gray-800">Add User</p>
+                        <p class="text-sm text-gray-600 mt-1">Create new account</p>
+                    </button>
+                    
+                    <button class="p-6 bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl border border-blue-200 hover:shadow-lg transition-all duration-200">
+                        <i class="fas fa-cog text-blue-600 text-2xl mb-3"></i>
+                        <p class="font-semibold text-gray-800">System Settings</p>
+                        <p class="text-sm text-gray-600 mt-1">Configure platform</p>
+                    </button>
+                    
+                    <button class="p-6 bg-gradient-to-br from-orange-50 to-red-50 rounded-xl border border-orange-200 hover:shadow-lg transition-all duration-200">
+                        <i class="fas fa-shield-alt text-orange-600 text-2xl mb-3"></i>
+                        <p class="font-semibold text-gray-800">Security</p>
+                        <p class="text-sm text-gray-600 mt-1">Manage security</p>
+                    </button>
+                    
+                    <button class="p-6 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl border border-green-200 hover:shadow-lg transition-all duration-200">
+                        <i class="fas fa-download text-green-600 text-2xl mb-3"></i>
+                        <p class="font-semibold text-gray-800">Backup</p>
+                        <p class="text-sm text-gray-600 mt-1">Export system data</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Full Data Overview -->
+            <div class="mt-10 space-y-10">
+              <h2 class="text-2xl font-bold text-gray-800">Full Data Overview</h2>
+
+              <!-- Users and Pets -->
+              <div class="bg-white/80 rounded-2xl p-6 shadow border">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-users mr-2"></i>Users & Pets</h3>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full text-sm">
+                    <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">Email</th><th class="py-2 pr-6">Pets</th></tr></thead>
+                    <tbody>
+                      {% for email, u in users.items() %}
+                      <tr class="border-t">
+                        <td class="py-2 pr-6 align-top">{{ email }}</td>
+                        <td class="py-2 pr-6">
+                          <div class="space-y-1">
+                            {% for pid in (u.pets or []) %}
+                              {% set p = pets.get(pid) %}
+                              <div class="text-gray-800">• {{ p.name if p else pid }} <span class="text-gray-500">({{ p.type if p else '-' }})</span> — Breed: {{ p.breed if p else '-' }}, Age: {{ p.age if p else '-' }}, Weight: {{ p.weight if p else '-' }}</div>
+                            {% else %}
+                              <div class="text-gray-500">No pets</div>
+                            {% endfor %}
+                          </div>
+                        </td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Vaccinations -->
+              <div class="bg-white/80 rounded-2xl p-6 shadow border">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-syringe mr-2"></i>Vaccinations</h3>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full text-sm">
+                    <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">ID</th><th class="py-2 pr-6">Pet</th><th class="py-2 pr-6">Vaccine</th><th class="py-2 pr-6">Given</th><th class="py-2 pr-6">Next Due</th></tr></thead>
+                    <tbody>
+                      {% for vid, v in vaccinations.items() %}
+                      {% set p = pets.get(v.pet_id) %}
+                      <tr class="border-t"><td class="py-2 pr-6">{{ vid }}</td><td class="py-2 pr-6">{{ p.name if p else v.pet_id }}</td><td class="py-2 pr-6">{{ v.vaccine_name }}</td><td class="py-2 pr-6">{{ v.date_given or '-' }}</td><td class="py-2 pr-6">{{ v.next_due or '-' }}</td></tr>
+                      {% else %}
+                      <tr><td colspan="5" class="py-2 text-gray-500">No vaccination records</td></tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Reminders -->
+              <div class="bg-white/80 rounded-2xl p-6 shadow border">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-bell mr-2"></i>Reminders</h3>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full text-sm">
+                    <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">ID</th><th class="py-2 pr-6">Pet</th><th class="py-2 pr-6">Type</th><th class="py-2 pr-6">Title</th><th class="py-2 pr-6">Date</th><th class="py-2 pr-6">Completed</th></tr></thead>
+                    <tbody>
+                      {% for rid, r in reminders.items() %}
+                      {% set p = pets.get(r.pet_id) %}
+                      <tr class="border-t"><td class="py-2 pr-6">{{ rid }}</td><td class="py-2 pr-6">{{ p.name if p else r.pet_id }}</td><td class="py-2 pr-6">{{ r.type }}</td><td class="py-2 pr-6">{{ r.title }}</td><td class="py-2 pr-6">{{ r.reminder_date }}</td><td class="py-2 pr-6">{{ 'Yes' if r.completed else 'No' }}</td></tr>
+                      {% else %}
+                      <tr><td colspan="6" class="py-2 text-gray-500">No reminders</td></tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Water Intakes -->
+              <div class="bg-white/80 rounded-2xl p-6 shadow border">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-glass-water mr-2"></i>Water Intakes</h3>
+                <div class="space-y-4 text-sm">
+                  {% for email, days in water_intakes.items() %}
+                    <div>
+                      <div class="font-semibold text-gray-800 mb-1">{{ email }}</div>
+                      <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                          <thead><tr class="text-left text-gray-600"><th class="py-1 pr-6">Date</th><th class="py-1 pr-6">Entries</th><th class="py-1 pr-6">Total (ml)</th></tr></thead>
+                          <tbody>
+                            {% for d, entries in days.items() %}
+                            <tr class="border-t">
+                              <td class="py-1 pr-6 align-top">{{ d }}</td>
+                              <td class="py-1 pr-6">
+                                <div class="space-y-1">
+                                  {% set total = 0 %}
+                                  {% for e in entries %}
+                                    {% set p = pets.get(e.pet_id) %}
+                                    <div>• {{ e.time }} — {{ e.amount }} ml ({{ p.name if p else e.pet_id }})</div>
+                                  {% endfor %}
+                                </div>
+                              </td>
+                              <td class="py-1 pr-6">{{ entries | sum(attribute='amount') }}</td>
+                            </tr>
+                            {% endfor %}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  {% else %}
+                    <div class="text-gray-500">No water intake data</div>
+                  {% endfor %}
+                </div>
+              </div>
+
+              <!-- Health Logs -->
+              <div class="bg-white/80 rounded-2xl p-6 shadow border">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-notes-medical mr-2"></i>Health Analysis Logs</h3>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full text-sm">
+                    <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">When</th><th class="py-2 pr-6">File</th><th class="py-2 pr-6">Score</th><th class="py-2 pr-6">Conditions</th></tr></thead>
+                    <tbody>
+                      {% for item in health_logs %}
+                      <tr class="border-t">
+                        <td class="py-2 pr-6">{{ item.created_at }}</td>
+                        <td class="py-2 pr-6">{{ item.result.filename or '-' }}</td>
+                        <td class="py-2 pr-6">{{ item.result.health_score or '-' }}</td>
+                        <td class="py-2 pr-6">{{ (item.result.detected_conditions or []) | join(', ') }}</td>
+                      </tr>
+                      {% else %}
+                      <tr><td colspan="4" class="py-2 text-gray-500">No health logs</td></tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Bark Logs -->
+              <div class="bg-white/80 rounded-2xl p-6 shadow border">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-dog mr-2"></i>Bark Analysis Logs</h3>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full text-sm">
+                    <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">When</th><th class="py-2 pr-6">File</th><th class="py-2 pr-6">Emotion</th><th class="py-2 pr-6">Mood</th><th class="py-2 pr-6">Type</th></tr></thead>
+                    <tbody>
+                      {% for item in bark_logs %}
+                      <tr class="border-t">
+                        <td class="py-2 pr-6">{{ item.created_at }}</td>
+                        <td class="py-2 pr-6">{{ item.result.filename or '-' }}</td>
+                        <td class="py-2 pr-6">{{ item.result.emotion or '-' }}</td>
+                        <td class="py-2 pr-6">{{ item.result.mood_score or '-' }}</td>
+                        <td class="py-2 pr-6">{{ item.result.bark_type or '-' }}</td>
+                      </tr>
+                      {% else %}
+                      <tr><td colspan="5" class="py-2 text-gray-500">No bark logs</td></tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Gallery Logs -->
+              <div class="bg-white/80 rounded-2xl p-6 shadow border">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-photo-film mr-2"></i>Gallery Logs</h3>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full text-sm">
+                    <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">ID</th><th class="py-2 pr-6">Type</th><th class="py-2 pr-6">Filename</th><th class="py-2 pr-6">Analysis</th><th class="py-2 pr-6">When</th></tr></thead>
+                    <tbody>
+                      {% for g in gallery_logs %}
+                      <tr class="border-t">
+                        <td class="py-2 pr-6">{{ g.id }}</td>
+                        <td class="py-2 pr-6">{{ g.file_type }}</td>
+                        <td class="py-2 pr-6">{{ g.filename }}</td>
+                        <td class="py-2 pr-6">{{ g.analysis_type }}</td>
+                        <td class="py-2 pr-6">{{ g.upload_date }}</td>
+                      </tr>
+                      {% else %}
+                      <tr><td colspan="5" class="py-2 text-gray-500">No gallery logs</td></tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Symptoms -->
+              <div class="bg-white/80 rounded-2xl p-6 shadow border">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-stethoscope mr-2"></i>Symptoms</h3>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full text-sm">
+                    <thead><tr class="text-left text-gray-600"><th class="py-2 pr-6">ID</th><th class="py-2 pr-6">Pet</th><th class="py-2 pr-6">Type</th><th class="py-2 pr-6">Severity</th><th class="py-2 pr-6">Notes</th><th class="py-2 pr-6">When</th></tr></thead>
+                    <tbody>
+                      {% for sid, s in symptoms.items() %}
+                      {% set p = pets.get(s.pet_id) %}
+                      <tr class="border-t"><td class="py-2 pr-6">{{ sid }}</td><td class="py-2 pr-6">{{ p.name if p else s.pet_id }}</td><td class="py-2 pr-6">{{ s.type }}</td><td class="py-2 pr-6">{{ s.severity }}</td><td class="py-2 pr-6">{{ s.notes }}</td><td class="py-2 pr-6">{{ s.created_at }}</td></tr>
+                      {% else %}
+                      <tr><td colspan="6" class="py-2 text-gray-500">No symptoms recorded</td></tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        document.getElementById('mobile-menu-button')?.addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu?.classList.toggle('hidden');
+        });
+    </script>
+
+    <!-- Custom pet-themed animations -->
+    <style>
+        :root {
+            --peach-300: #fed7aa;
+        }
+        
+        @keyframes petFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            33% { transform: translateY(-15px) rotate(1deg); }
+            66% { transform: translateY(-5px) rotate(-1deg); }
+        }
+        
+        @keyframes petBounce {
+            0%, 100% { transform: translateX(0px) translateY(0px) scale(1); }
+            25% { transform: translateX(-5px) translateY(-4px) scale(1.05); }
+            50% { transform: translateX(3px) translateY(-8px) scale(0.98); }
+            75% { transform: translateX(-3px) translateY(-2px) scale(1.02); }
+        }
+        
+        @keyframes pawRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); opacity: 0.25; }
+            50% { transform: scale(1.1); opacity: 0.15; }
+        }
+    </style>
+</body>
+</html>

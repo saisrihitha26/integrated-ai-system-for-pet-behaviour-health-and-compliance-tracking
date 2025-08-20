@@ -1,0 +1,24 @@
+{
+  "admin@petcare.com": {
+    "password": "admin123",
+    "pets": []
+  },
+  "22r11a05n6@gcet.edu.in": {
+    "password": "7981216082",
+    "pets": [
+      "1607c15e-bf2f-421f-8f6a-3164effd76df"
+    ]
+  },
+  "saisrihitha26@gmail.com": {
+    "password": "9573014002",
+    "pets": [
+      "d7949e11-2cd1-4486-a943-bd4a3a07d9b3"
+    ]
+  },
+  "swethashinde0803@gmail.com": {
+    "password": "swetha",
+    "pets": [
+      "b6f9d397-05d4-4ae3-a267-86aa91e797f7"
+    ]
+  }
+}

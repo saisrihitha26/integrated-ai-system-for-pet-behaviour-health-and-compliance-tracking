@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaccinations - AI Pet Care</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @keyframes petFloat { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-8px) rotate(2deg)} }
+  </style>
+  </head>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-orange-50 via-amber-50 to-emerald-50">
+  <nav class="bg-white/80 backdrop-blur-md shadow border-b border-purple-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/dashboard" class="flex items-center space-x-2">
+        <i class="fas fa-paw text-purple-600 text-2xl"></i>
+        <span class="text-xl font-bold text-purple-800">AI Pet Care</span>
+      </a>
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="/dashboard" class="text-gray-700 hover:text-purple-600"><i class="fas fa-tachometer-alt mr-2"></i>Dashboard</a>
+        <a href="/gallery" class="text-gray-700 hover:text-purple-600"><i class="fas fa-images mr-2"></i>Gallery</a>
+        <a href="/reminders" class="text-gray-700 hover:text-purple-600"><i class="fas fa-bell mr-2"></i>Reminders</a>
+        <a href="/logout" class="text-red-600 hover:text-red-700"><i class="fas fa-sign-out-alt mr-2"></i>Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="relative z-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="mb-8">
+        <h1 class="text-3xl font-bold text-purple-800 mb-1">Vaccinations</h1>
+        <p class="text-gray-600">Track and add vaccination records for your pets</p>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+      <div class="mb-6 space-y-2">
+        {% for category, message in messages %}
+        <div class="px-4 py-3 rounded-lg text-sm {% if category == 'success' %}bg-green-50 text-green-700 border border-green-200{% elif category == 'error' %}bg-red-50 text-red-700 border border-red-200{% else %}bg-gray-50 text-gray-700 border border-gray-200{% endif %}">
+          {{ message }}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% endwith %}
+
+      <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow border border-purple-100">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4"><i class="fas fa-syringe text-purple-600 mr-2"></i>Add Vaccination</h2>
+        <form method="POST" action="/add_vaccination" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="md:col-span-2">
+            <label class="block text-sm text-gray-700 mb-1">Pet</label>
+            <select name="pet_id" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400" required>
+              <option value="" disabled selected>Select a pet</option>
+              {% for pet in pets %}
+              <option value="{{ pet.id }}">{{ pet.name }} ({{ pet.type }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700 mb-1">Vaccine Name</label>
+            <input name="vaccine_name" type="text" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400" placeholder="e.g., Rabies" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700 mb-1">Date Given</label>
+            <input name="date_given" type="date" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400" required>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-700 mb-1">Next Due</label>
+            <input name="next_due" type="date" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400">
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="w-full md:w-auto px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl font-semibold">
+              Save Vaccination
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+
+

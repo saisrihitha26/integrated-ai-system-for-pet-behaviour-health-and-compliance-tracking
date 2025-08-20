@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pet Care Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-orange-50 via-amber-50 to-emerald-50 relative overflow-x-hidden">
+
+    <!-- Animated pet-themed background elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <!-- Pastel pet silhouettes -->
+        <div class="absolute top-16 left-16 text-rose-200 text-6xl opacity-20 transform hover:scale-110 transition-all duration-500" style="animation: petFloat 12s ease-in-out infinite;"><i class="fas fa-cat"></i></div>
+        <div class="absolute bottom-24 right-16 text-amber-200 text-5xl opacity-25 transform hover:scale-110 transition-all duration-500" style="animation: petFloat 15s ease-in-out infinite reverse;"><i class="fas fa-dog"></i></div>
+        <div class="absolute top-1/4 right-20 text-emerald-200 text-4xl opacity-15 transform hover:scale-110 transition-all duration-500" style="animation: petBounce 8s ease-in-out infinite;"><i class="fas fa-fish"></i></div>
+        <div class="absolute bottom-1/4 left-20 text-violet-200 text-4xl opacity-20 transform hover:scale-110 transition-all duration-500" style="animation: petFloat 10s ease-in-out infinite;"><i class="fas fa-dove"></i></div>
+        
+        <!-- Floating paw prints with pastel colors -->
+        <div class="absolute top-10 left-10 text-rose-300 text-4xl opacity-25 transform hover:scale-110 transition-transform duration-300" style="animation: pawRotate 20s linear infinite;"><i class="fas fa-paw"></i></div>
+        <div class="absolute bottom-20 right-20 text-peach-300 text-5xl opacity-15 transform hover:scale-110 transition-transform duration-300" style="animation: pawRotate 25s linear infinite reverse;"><i class="fas fa-paw"></i></div>
+        <div class="absolute top-1/3 right-10 text-sky-300 text-3xl opacity-20 transform hover:scale-110 transition-transform duration-300" style="animation: pawFloat 8s ease-in-out infinite;"><i class="fas fa-paw"></i></div>
+        
+        <!-- Pet toy and accessory elements -->
+        <div class="absolute top-20 right-1/3 text-pink-200 text-3xl opacity-15 transform hover:scale-110 transition-all duration-500" style="animation: toyFloat 7s ease-in-out infinite;"><i class="fas fa-bone"></i></div>
+        <div class="absolute bottom-40 left-1/3 text-blue-200 text-2xl opacity-20 transform hover:scale-110 transition-all duration-500" style="animation: toyBounce 6s ease-in-out infinite;"><i class="fas fa-heart"></i></div>
+        
+        <!-- Pastel gradient orbs -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-rose-100 via-pink-50 to-transparent rounded-full opacity-30 blur-3xl" style="animation: orbPulse 8s ease-in-out infinite;"></div>
+        <div class="absolute bottom-0 left-0 w-56 h-56 bg-gradient-to-tr from-amber-100 via-orange-50 to-transparent rounded-full opacity-25 blur-2xl" style="animation: orbPulse 6s ease-in-out infinite reverse;"></div>
+        
+        <!-- Floating pastel bubbles -->
+        <div class="absolute top-1/4 left-1/3 w-8 h-8 bg-gradient-to-br from-pink-100 to-rose-200 rounded-full opacity-20" style="animation: bubbleFloat 12s ease-in-out infinite;"></div>
+        <div class="absolute bottom-1/4 right-1/3 w-6 h-6 bg-gradient-to-br from-purple-100 to-violet-200 rounded-full opacity-25" style="animation: bubbleFloat 15s ease-in-out infinite reverse;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="relative z-10 bg-white/80 backdrop-blur-md shadow-lg border-b border-purple-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <i class="fas fa-paw text-purple-600 text-2xl"></i>
+                        <span class="text-xl font-bold text-purple-800">AI Pet Care</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <!-- For standalone HTML, show guest navigation -->
+                    <a href="/dashboard" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a href="/gallery" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-images mr-2"></i>Gallery
+                    </a>
+                    <a href="/reminders" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-bell mr-2"></i>Reminders
+                    </a>
+                    <a href="/vaccinations" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                        <i class="fas fa-syringe mr-2"></i>Vaccinations
+                    </a>
+                    
+                    <!-- User Dropdown -->
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                            <i class="fas fa-user-circle text-lg"></i>
+                            <span>Account</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <div class="py-1">
+                                <a href="/profile" class="block px-4 py-2 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600">
+                                    <i class="fas fa-user mr-2"></i>Profile
+                                </a>
+                                <a href="/settings" class="block px-4 py-2 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600">
+                                    <i class="fas fa-cog mr-2"></i>Settings
+                                </a>
+                                <hr class="my-1">
+                                <a href="/logout" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-gray-700 hover:text-purple-600" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-purple-100">
+                <a href="/dashboard" class="block px-3 py-2 text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-md">
+                    <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                </a>
+                <a href="/gallery" class="block px-3 py-2 text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-md">
+                    <i class="fas fa-images mr-2"></i>Gallery
+                </a>
+                <a href="/reminders" class="block px-3 py-2 text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-md">
+                    <i class="fas fa-bell mr-2"></i>Reminders
+                </a>
+                <a href="/vaccinations" class="block px-3 py-2 text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-md">
+                    <i class="fas fa-syringe mr-2"></i>Vaccinations
+                </a>
+                <hr class="my-2">
+                <a href="/profile" class="block px-3 py-2 text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-md">
+                    <i class="fas fa-user mr-2"></i>Profile
+                </a>
+                <a href="/login" class="block px-3 py-2 text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-md">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                </a>
+                <a href="/logout" class="block px-3 py-2 text-red-600 hover:bg-red-50 rounded-md">
+                    <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages (hidden by default for standalone HTML) -->
+    <div id="flash-messages" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4" style="display: none;">
+        <!-- Messages will be populated by Flask or JavaScript -->
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 min-h-screen">
+        <!-- Content will be injected here -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="text-center py-20">
+                <div class="mb-8">
+                    <i class="fas fa-paw text-purple-600 text-6xl mb-4"></i>
+                    <h1 class="text-4xl font-bold text-purple-800 mb-4">Welcome to AI Pet Care</h1>
+                    <p class="text-gray-600 text-lg max-w-2xl mx-auto">Your intelligent companion for comprehensive pet health monitoring, AI-powered insights, and personalized care recommendations.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                        <i class="fas fa-brain text-purple-500 text-3xl mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">AI Health Analysis</h3>
+                        <p class="text-gray-600 text-sm">Get instant AI-powered insights about your pet's health</p>
+                    </div>
+                    
+                    <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                        <i class="fas fa-heartbeat text-pink-500 text-3xl mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Health Monitoring</h3>
+                        <p class="text-gray-600 text-sm">Track vital signs and health metrics over time</p>
+                    </div>
+                    
+                    <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                        <i class="fas fa-chart-line text-blue-500 text-3xl mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Trend Predictions</h3>
+                        <p class="text-gray-600 text-sm">Predict potential health issues before they occur</p>
+                    </div>
+                    
+                    <div class="bg-white/80 backdrop-blur-sm rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300">
+                        <i class="fas fa-bell text-orange-500 text-3xl mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">Smart Reminders</h3>
+                        <p class="text-gray-600 text-sm">Never miss important appointments or medications</p>
+                    </div>
+                </div>
+                
+                <div class="mt-12">
+                    <a href="/register" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200">
+                        <i class="fas fa-rocket mr-2"></i>
+                        Get Started Today
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 bg-white/80 backdrop-blur-md border-t border-purple-100 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-paw text-purple-600 text-2xl"></i>
+                        <span class="text-xl font-bold text-purple-800">AI Pet Care Tracker</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Your intelligent companion for comprehensive pet health monitoring, AI-powered insights, and personalized care recommendations.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-purple-600 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-purple-600 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-purple-600 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Features</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-purple-600 transition-colors">AI Health Analysis</a></li>
+                        <li><a href="#" class="hover:text-purple-600 transition-colors">Health Monitoring</a></li>
+                        <li><a href="#" class="hover:text-purple-600 transition-colors">Smart Reminders</a></li>
+                        <li><a href="#" class="hover:text-purple-600 transition-colors">Trend Predictions</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Support</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><a href="#" class="hover:text-purple-600 transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-purple-600 transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-purple-600 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-purple-600 transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-8 border-purple-100">
+            
+            <div class="text-center text-gray-600">
+                <p>&copy; 2024 AI Pet Care Tracker. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Script -->
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+
+    <!-- Custom pet-themed animations -->
+    <style>
+        :root {
+            --peach-300: #fed7aa;
+            --lavender-400: #c084fc;
+        }
+        
+        @keyframes petFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            33% { transform: translateY(-15px) rotate(1deg); }
+            66% { transform: translateY(-5px) rotate(-1deg); }
+        }
+        
+        @keyframes petBounce {
+            0%, 100% { transform: translateX(0px) translateY(0px) scale(1); }
+            25% { transform: translateX(-5px) translateY(-4px) scale(1.05); }
+            50% { transform: translateX(3px) translateY(-8px) scale(0.98); }
+            75% { transform: translateX(-3px) translateY(-2px) scale(1.02); }
+        }
+        
+        @keyframes pawRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes pawFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        @keyframes toyFloat {
+            0%, 100% { transform: translateY(0px) rotate(-5deg); opacity: 0.15; }
+            50% { transform: translateY(-8px) rotate(5deg); opacity: 0.25; }
+        }
+        
+        @keyframes toyBounce {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+        
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.15; }
+        }
+        
+        @keyframes bubbleFloat {
+            0% { transform: translateY(0px); opacity: 0.2; }
+            50% { transform: translateY(-20px); opacity: 0.3; }
+            100% { transform: translateY(-40px); opacity: 0; }
+        }
+    </style>
+</body>
+</html>

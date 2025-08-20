@@ -1,0 +1,37 @@
+{
+  "1607c15e-bf2f-421f-8f6a-3164effd76df": {
+    "id": "1607c15e-bf2f-421f-8f6a-3164effd76df",
+    "name": "rio",
+    "type": "dog",
+    "breed": "golden retiever ",
+    "age": "4",
+    "weight": "20",
+    "owner": "22r11a05n6@gcet.edu.in",
+    "created_at": "2025-08-15T13:59:34.480487",
+    "images": []
+  },
+  "d7949e11-2cd1-4486-a943-bd4a3a07d9b3": {
+    "id": "d7949e11-2cd1-4486-a943-bd4a3a07d9b3",
+    "name": "cleo",
+    "type": "cat",
+    "breed": "street",
+    "age": "2",
+    "weight": "4.5",
+    "owner": "saisrihitha26@gmail.com",
+    "created_at": "2025-08-15T16:44:08.375370",
+    "images": []
+  },
+  "b6f9d397-05d4-4ae3-a267-86aa91e797f7": {
+    "id": "b6f9d397-05d4-4ae3-a267-86aa91e797f7",
+    "name": "oscar",
+    "type": "dog",
+    "breed": "husky",
+    "age": "3",
+    "weight": "30",
+    "owner": "swethashinde0803@gmail.com",
+    "created_at": "2025-08-18T09:33:20.942981",
+    "images": [
+      "b6f9d397-05d4-4ae3-a267-86aa91e797f7_0460286dd9885bc507df8896d6c5b335.jpg"
+    ]
+  }
+}

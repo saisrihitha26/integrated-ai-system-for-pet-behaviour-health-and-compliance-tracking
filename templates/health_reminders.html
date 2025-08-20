@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Reminders - AI Pet Care</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, 
+                rgba(255, 240, 245, 0.9) 0%, 
+                rgba(240, 230, 255, 0.8) 25%, 
+                rgba(255, 245, 240, 0.9) 50%, 
+                rgba(245, 240, 255, 0.8) 75%, 
+                rgba(255, 250, 245, 0.9) 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Floating bubbles animation - softer style */
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: gentleFloat 8s ease-in-out infinite;
+        }
+        
+        .bubble:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            left: 5%;
+            top: 10%;
+            animation-delay: 0s;
+            background: linear-gradient(45deg, rgba(255, 192, 203, 0.2), rgba(255, 255, 255, 0.3));
+        }
+        
+        .bubble:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            left: 15%;
+            top: 60%;
+            animation-delay: 2s;
+            background: linear-gradient(45deg, rgba(221, 160, 221, 0.2), rgba(255, 255, 255, 0.3));
+        }
+        
+        .bubble:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            right: 10%;
+            top: 20%;
+            animation-delay: 4s;
+            background: linear-gradient(45deg, rgba(255, 182, 193, 0.2), rgba(255, 255, 255, 0.3));
+        }
+        
+        .bubble:nth-child(4) {
+            width: 30px;
+            height: 30px;
+            right: 25%;
+            bottom: 30%;
+            animation-delay: 1s;
+            background: linear-gradient(45deg, rgba(230, 230, 250, 0.3), rgba(255, 255, 255, 0.2));
+        }
+        
+        .bubble:nth-child(5) {
+            width: 50px;
+            height: 50px;
+            left: 70%;
+            bottom: 20%;
+            animation-delay: 3s;
+            background: linear-gradient(45deg, rgba(255, 240, 245, 0.4), rgba(255, 255, 255, 0.2));
+        }
+        
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translateY(-15px) translateX(5px);
+                opacity: 0.8;
+            }
+        }
+        
+        /* Large decorative paw prints - like in login page */
+        .large-paw {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .large-paw-1 {
+            top: 5%;
+            left: 2%;
+            width: 120px;
+            height: 120px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 20c-8 0-15 7-15 15s7 15 15 15 15-7 15-15-7-15-15-15zm-20 25c-6 0-11 5-11 11s5 11 11 11 11-5 11-11-5-11-11-11zm40 0c-6 0-11 5-11 11s5 11 11 11 11-5 11-11-5-11-11-11zM35 65c-5 0-9 4-9 9s4 9 9 9 9-4 9-9-4-9-9-9zm30 0c-5 0-9 4-9 9s4 9 9 9 9-4 9-9-4-9-9-9z" fill="%23ddd"/></svg>') no-repeat center;
+            background-size: contain;
+            animation: pawGlow 6s ease-in-out infinite;
+        }
+        
+        .large-paw-2 {
+            bottom: 5%;
+            right: 3%;
+            width: 100px;
+            height: 100px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 20c-8 0-15 7-15 15s7 15 15 15 15-7 15-15-7-15-15-15zm-20 25c-6 0-11 5-11 11s5 11 11 11 11-5 11-11-5-11-11-11zm40 0c-6 0-11 5-11 11s5 11 11 11 11-5 11-11-5-11-11-11zM35 65c-5 0-9 4-9 9s4 9 9 9 9-4 9-9-4-9-9-9zm30 0c-5 0-9 4-9 9s4 9 9 9 9-4 9-9-4-9-9-9z" fill="%23ddd"/></svg>') no-repeat center;
+            background-size: contain;
+            animation: pawGlow 8s ease-in-out infinite reverse;
+        }
+        
+        @keyframes pawGlow {
+            0%, 100% {
+                opacity: 0.05;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.15;
+                transform: scale(1.1);
+            }
+        }
+        
+        /* Pet-themed decorations - more subtle */
+        .paw-print {
+            position: absolute;
+            color: rgba(200, 180, 220, 0.3);
+            font-size: 1.5rem;
+            pointer-events: none;
+            animation: pawFloat 10s ease-in-out infinite;
+        }
+        
+        .paw-print:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .paw-print:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        .paw-print:nth-child(3) {
+            bottom: 30%;
+            left: 8%;
+            animation-delay: 4s;
+        }
+        
+        .paw-print:nth-child(4) {
+            bottom: 10%;
+            right: 5%;
+            animation-delay: 1s;
+        }
+        
+        .paw-print:nth-child(5) {
+            top: 50%;
+            left: 2%;
+            animation-delay: 3s;
+        }
+        
+        .paw-print:nth-child(6) {
+            top: 70%;
+            right: 8%;
+            animation-delay: 5s;
+        }
+        
+        @keyframes pawFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.1;
+            }
+            50% {
+                transform: translateY(-15px) rotate(10deg);
+                opacity: 0.25;
+            }
+        }
+        
+        /* Floating pet icons - more subtle */
+        .pet-icon {
+            position: absolute;
+            color: rgba(200, 180, 220, 0.2);
+            font-size: 2rem;
+            pointer-events: none;
+            animation: petFloat 15s ease-in-out infinite;
+        }
+        
+        .pet-icon:nth-child(odd) {
+            animation-direction: reverse;
+        }
+        
+        .pet-icon:nth-child(1) {
+            top: 15%;
+            left: 85%;
+            animation-delay: 0s;
+        }
+        
+        .pet-icon:nth-child(2) {
+            top: 40%;
+            left: 90%;
+            animation-delay: 4s;
+        }
+        
+        .pet-icon:nth-child(3) {
+            top: 65%;
+            left: 88%;
+            animation-delay: 8s;
+        }
+        
+        .pet-icon:nth-child(4) {
+            top: 25%;
+            right: 92%;
+            animation-delay: 2s;
+        }
+        
+        .pet-icon:nth-child(5) {
+            top: 55%;
+            right: 95%;
+            animation-delay: 6s;
+        }
+        
+        @keyframes petFloat {
+            0%, 100% {
+                transform: translateX(0px) translateY(0px) rotate(0deg);
+                opacity: 0.05;
+            }
+            25% {
+                transform: translateX(-20px) translateY(-10px) rotate(5deg);
+                opacity: 0.1;
+            }
+            50% {
+                transform: translateX(-10px) translateY(-20px) rotate(-5deg);
+                opacity: 0.15;
+            }
+            75% {
+                transform: translateX(-15px) translateY(-5px) rotate(3deg);
+                opacity: 0.08;
+            }
+        }
+        
+        /* Bone decorations - softer */
+        .bone-decoration {
+            position: absolute;
+            color: rgba(210, 190, 230, 0.2);
+            font-size: 1.2rem;
+            pointer-events: none;
+            animation: boneRotate 25s linear infinite;
+        }
+        
+        .bone-decoration:nth-child(1) {
+            top: 30%;
+            left: 3%;
+            animation-delay: 0s;
+        }
+        
+        .bone-decoration:nth-child(2) {
+            bottom: 20%;
+            right: 3%;
+            animation-delay: 10s;
+            animation-direction: reverse;
+        }
+        
+        @keyframes boneRotate {
+            0% {
+                transform: rotate(0deg) scale(1);
+                opacity: 0.06;
+            }
+            50% {
+                transform: rotate(180deg) scale(1.1);
+                opacity: 0.1;
+            }
+            100% {
+                transform: rotate(360deg) scale(1);
+                opacity: 0.06;
+            }
+        }
+        
+        /* Heart particles for health theme - softer pastels */
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.4);
+            font-size: 1rem;
+            pointer-events: none;
+            animation: heartFloat 7s ease-in-out infinite;
+        }
+        
+        .heart-particle:nth-child(1) {
+            top: 20%;
+            left: 15%;
+            animation-delay: 0s;
+        }
+        
+        .heart-particle:nth-child(2) {
+            top: 60%;
+            left: 12%;
+            animation-delay: 2s;
+        }
+        
+        .heart-particle:nth-child(3) {
+            top: 35%;
+            right: 15%;
+            animation-delay: 4s;
+        }
+        
+        .heart-particle:nth-child(4) {
+            bottom: 40%;
+            right: 12%;
+            animation-delay: 1s;
+        }
+        
+        @keyframes heartFloat {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+                opacity: 0.2;
+            }
+            50% {
+                transform: translateY(-25px) scale(1.2);
+                opacity: 0.4;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #6B46C1;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            background: linear-gradient(45deg, #8B5CF6, #A855F7, #7C3AED);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            color: #6B46C1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .reminder-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reminder-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+        }
+        
+        .reminder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        .reminder-card::after {
+            content: '🐾';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.2rem;
+            opacity: 0.1;
+            animation: pawPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pawPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.2;
+            }
+        }
+        
+        .reminder-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .reminder-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .reminder-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .reminder-time {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .reminder-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .reminder-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+            animation: buttonPulse 0.3s ease;
+        }
+        
+        @keyframes buttonPulse {
+            0% { transform: translateY(-2px) scale(1); }
+            50% { transform: translateY(-2px) scale(1.05); }
+            100% { transform: translateY(-2px) scale(1); }
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.8);
+            color: #666;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .add-reminder-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .add-reminder-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+        
+        .priority-high {
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .priority-medium {
+            border-left: 4px solid #f39c12;
+        }
+        
+        .priority-low {
+            border-left: 4px solid #27ae60;
+        }
+        
+        .status-completed {
+            opacity: 0.7;
+            background: rgba(46, 204, 113, 0.1);
+        }
+        
+        .status-completed .reminder-title {
+            text-decoration: line-through;
+            color: #27ae60;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .reminder-card {
+                padding: 20px;
+            }
+            
+            .add-reminder-btn {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Large decorative paw prints -->
+    <div class="large-paw large-paw-1"></div>
+    <div class="large-paw large-paw-2"></div>
+    
+    <!-- Floating bubbles -->
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    
+    <!-- Paw print decorations -->
+    <div class="paw-print"><i class="fas fa-paw"></i></div>
+    <div class="paw-print"><i class="fas fa-paw"></i></div>
+    <div class="paw-print"><i class="fas fa-paw"></i></div>
+    <div class="paw-print"><i class="fas fa-paw"></i></div>
+    <div class="paw-print"><i class="fas fa-paw"></i></div>
+    <div class="paw-print"><i class="fas fa-paw"></i></div>
+    
+    <!-- Floating pet icons -->
+    <div class="pet-icon"><i class="fas fa-dog"></i></div>
+    <div class="pet-icon"><i class="fas fa-cat"></i></div>
+    <div class="pet-icon"><i class="fas fa-dove"></i></div>
+    <div class="pet-icon"><i class="fas fa-fish"></i></div>
+    <div class="pet-icon"><i class="fas fa-horse"></i></div>
+    
+    <!-- Bone decorations -->
+    <div class="bone-decoration"><i class="fas fa-bone"></i></div>
+    <div class="bone-decoration"><i class="fas fa-bone"></i></div>
+    
+    <!-- Heart particles for health theme -->
+    <div class="heart-particle"><i class="fas fa-heart"></i></div>
+    <div class="heart-particle"><i class="fas fa-heart"></i></div>
+    <div class="heart-particle"><i class="fas fa-heart"></i></div>
+    <div class="heart-particle"><i class="fas fa-heart"></i></div>
+
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-heartbeat"></i> Health Reminders</h1>
+            <p>Stay on top of your pet's health with AI-powered reminders</p>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total_reminders }}</div>
+                <div class="stat-label">Total Reminders</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.upcoming }}</div>
+                <div class="stat-label">Upcoming</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.due_today }}</div>
+                <div class="stat-label">Due Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.completed }}</div>
+                <div class="stat-label">Completed</div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <!-- Vaccination Reminder -->
+            <div class="reminder-card priority-high">
+                <div class="reminder-header">
+                    <div class="reminder-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <div>
+                        <div class="reminder-title">Annual Vaccination Due</div>
+                        <div class="reminder-time">Due in 3 days • High Priority</div>
+                    </div>
+                </div>
+                <div class="reminder-description">
+                    Your pet's annual vaccinations are due soon. This includes DHPP and rabies vaccines. Don't forget to schedule an appointment with your veterinarian.
+                </div>
+                <div class="reminder-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-calendar-plus"></i>
+                        Schedule Appointment
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-clock"></i>
+                        Snooze
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-check"></i>
+                        Mark Complete
+                    </button>
+                </div>
+            </div>
+
+            <!-- Flea Treatment Reminder -->
+            <div class="reminder-card priority-medium">
+                <div class="reminder-header">
+                    <div class="reminder-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <div>
+                        <div class="reminder-title">Monthly Flea Treatment</div>
+                        <div class="reminder-time">Due tomorrow • Medium Priority</div>
+                    </div>
+                </div>
+                <div class="reminder-description">
+                    Time for your pet's monthly flea and tick prevention treatment. Keep your furry friend comfortable and pest-free.
+                </div>
+                <div class="reminder-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-shopping-cart"></i>
+                        Order Treatment
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-check"></i>
+                        Mark Complete
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dental Care Reminder -->
+            <div class="reminder-card priority-low">
+                <div class="reminder-header">
+                    <div class="reminder-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div>
+                        <div class="reminder-title">Dental Cleaning</div>
+                        <div class="reminder-time">Due in 1 week • Low Priority</div>
+                    </div>
+                </div>
+                <div class="reminder-description">
+                    Professional dental cleaning is recommended to maintain your pet's oral health and prevent dental diseases.
+                </div>
+                <div class="reminder-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-calendar-plus"></i>
+                        Schedule Cleaning
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        Learn More
+                    </button>
+                </div>
+            </div>
+
+            <!-- Completed Reminder Example -->
+            <div class="reminder-card status-completed">
+                <div class="reminder-header">
+                    <div class="reminder-icon" style="background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <div class="reminder-title">Heartworm Prevention</div>
+                        <div class="reminder-time">Completed 2 days ago</div>
+                    </div>
+                </div>
+                <div class="reminder-description">
+                    Monthly heartworm prevention medication has been administered successfully.
+                </div>
+                <div class="reminder-actions">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-undo"></i>
+                        Mark Incomplete
+                    </button>
+                </div>
+            </div>
+
+            <!-- Weight Check Reminder -->
+            <div class="reminder-card priority-medium">
+                <div class="reminder-header">
+                    <div class="reminder-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <div>
+                        <div class="reminder-title">Monthly Weight Check</div>
+                        <div class="reminder-time">Due in 5 days • Medium Priority</div>
+                    </div>
+                </div>
+                <div class="reminder-description">
+                    Regular weight monitoring helps track your pet's health and detect any concerning changes early.
+                </div>
+                <div class="reminder-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-chart-line"></i>
+                        Log Weight
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-history"></i>
+                        View History
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grooming Reminder -->
+            <div class="reminder-card priority-low">
+                <div class="reminder-header">
+                    <div class="reminder-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <div>
+                        <div class="reminder-title">Professional Grooming</div>
+                        <div class="reminder-time">Due in 2 weeks • Low Priority</div>
+                    </div>
+                </div>
+                <div class="reminder-description">
+                    Keep your pet looking and feeling their best with regular professional grooming services.
+                </div>
+                <div class="reminder-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-calendar-plus"></i>
+                        Book Grooming
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Find Groomers
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Reminder Button -->
+    <button class="add-reminder-btn" title="Add New Reminder">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <script>
+        // Add interactivity for buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Create ripple effect
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.6);
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                `;
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+                
+                // Handle button actions
+                const action = this.textContent.trim();
+                console.log(`Action: ${action}`);
+                
+                if (action.includes('Mark Complete')) {
+                    const card = this.closest('.reminder-card');
+                    card.classList.add('status-completed');
+                    card.querySelector('.reminder-title').style.textDecoration = 'line-through';
+                    card.querySelector('.reminder-title').style.color = '#27ae60';
+                    this.textContent = '✓ Completed';
+                    this.disabled = true;
+                }
+            });
+        });
+        
+        // Add new reminder functionality
+        document.querySelector('.add-reminder-btn').addEventListener('click', function() {
+            alert('Add new reminder functionality would open here!');
+        });
+        
+        // Add ripple animation keyframes
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

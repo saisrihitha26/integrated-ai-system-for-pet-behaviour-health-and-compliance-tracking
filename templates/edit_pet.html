@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Pet - AI Pet Care</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-orange-50 via-amber-50 to-emerald-50">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <a href="/dashboard" class="inline-flex items-center text-purple-600 hover:text-purple-700 mb-6"><i class="fas fa-arrow-left mr-2"></i>Back to Dashboard</a>
+    <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-purple-100">
+      <h1 class="text-2xl font-bold text-gray-800 mb-4">Edit Pet</h1>
+      <form method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm text-gray-700 mb-1">Name</label>
+          <input name="pet_name" value="{{ pet.name }}" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400" required>
+        </div>
+        <div>
+          <label class="block text-sm text-gray-700 mb-1">Type</label>
+          <input name="pet_type" value="{{ pet.type }}" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400" required>
+        </div>
+        <div>
+          <label class="block text-sm text-gray-700 mb-1">Breed</label>
+          <input name="breed" value="{{ pet.breed }}" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400">
+        </div>
+        <div>
+          <label class="block text-sm text-gray-700 mb-1">Age</label>
+          <input name="age" value="{{ pet.age }}" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400">
+        </div>
+        <div>
+          <label class="block text-sm text-gray-700 mb-1">Weight</label>
+          <input name="weight" value="{{ pet.weight }}" class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-purple-400">
+        </div>
+        <div class="md:col-span-2">
+          <button type="submit" class="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white rounded-xl font-semibold">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+
+
